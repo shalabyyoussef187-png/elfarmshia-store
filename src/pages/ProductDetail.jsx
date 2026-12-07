@@ -1,4 +1,5 @@
 import { PLACEHOLDER_IMAGE } from "../utils/placeholder";
+import { isReferenceItem, ASK_AVAILABILITY } from "../utils/referenceItem";
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
 import { useCart } from "../context/CartContext";
@@ -108,6 +109,9 @@ const ProductDetail = () => {
 
   const inCart  = isInCart(product._id || product.id);
   const inStock = product.isAvailable !== false && product.inStock !== false;
+  // Reference-database drugs: no real stock record, so ask instead of showing a count.
+  const reference = isReferenceItem(product);
+  const askLabel = isRtl ? ASK_AVAILABILITY.ar : ASK_AVAILABILITY.en;
   const currentImage = images[activeImg] || FALLBACK_IMAGE;
 
   return (
@@ -226,11 +230,17 @@ const ProductDetail = () => {
                   </span>
                 )}
               </div>
-              {/* Quantity in stock */}
-              {product.quantity != null && (
-                <p className="text-[11px] text-gray-400 mt-1 font-medium">
-                  {isRtl ? `الكمية المتاحة: ${product.quantity} قطعة` : `${product.quantity} units available`}
+              {/* Availability: real stock count only for items we hold; otherwise ask */}
+              {reference ? (
+                <p className="text-[11px] text-amber-700 mt-1 font-bold">
+                  {askLabel}
                 </p>
+              ) : (
+                product.quantity != null && (
+                  <p className="text-[11px] text-gray-400 mt-1 font-medium">
+                    {isRtl ? `الكمية المتاحة: ${product.quantity} قطعة` : `${product.quantity} units available`}
+                  </p>
+                )
               )}
             </div>
 
