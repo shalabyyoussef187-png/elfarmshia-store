@@ -82,11 +82,13 @@ const Products = () => {
   const catNode = tree && catPath.length ? findNode(tree, catPath) : null;
 
   // Step 1: search (all departments), then the chosen category.
+  const searchHit = useMemo(() => (q && all ? searchIndex(entries, q, Infinity) : null), [all, entries, q]);
   const searched = useMemo(() => {
     if (!all) return [];
-    const list = q ? searchIndex(entries, q, Infinity).items.map((e) => e.raw) : all;
+    const list = searchHit ? searchHit.items.map((e) => e.raw) : all;
     return list.map(transformProduct);
-  }, [all, entries, q]);
+  }, [all, searchHit]);
+  const approx = !!searchHit?.approx;
   const inCat = (p) => !cat || p.category === cat || (p.category || "").startsWith(cat + SEP);
   const base = useMemo(() => searched.filter(inCat), [searched, cat]);
   // Departments in the search results, for the "search in" scope chips.
@@ -458,6 +460,11 @@ const Products = () => {
                     )}
                   </p>
                 </div>
+                {approx && q && (
+                  <p className="w-full text-[11px] font-bold text-amber-700">
+                    {isRtl ? `مفيش صنف اسمه فيه «${q}» — دي أقرب الأصناف` : `Nothing matches "${q}" exactly — closest items`}
+                  </p>
+                )}
                 <div className="flex items-center gap-2 sm:gap-3">
                   <select
                     value={sortBy}
