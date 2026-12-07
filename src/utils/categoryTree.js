@@ -26,7 +26,7 @@ export function buildTree(products) {
         node.children.set(name, child);
       }
       child.count += 1;
-      if (pic && ok && child.pics.length < 4 && !child.brands.has(brand)) {
+      if (pic && ok && child.pics.length < 1 && !child.brands.has(brand)) {
         child.pics.push(pic);
         child.brands.add(brand);
       }

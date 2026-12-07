@@ -5,6 +5,7 @@ import { toggleWishlist as toggleSaved, useWishlist } from "../../utils/wishlist
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PLACEHOLDER_IMAGE } from "../../utils/placeholder";
+import { isReferenceItem, ASK_AVAILABILITY } from "../../utils/referenceItem";
 
 const FALLBACK_IMAGE = PLACEHOLDER_IMAGE;
 
@@ -22,6 +23,10 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
   const productId = product._id || product.id;
   const inCart = isInCart(productId);
   const inStock = product.isAvailable !== false && product.inStock !== false;
+  // Reference-database drugs have no real stock record: ask about availability
+  // instead of claiming the item is in stock.
+  const reference = isReferenceItem(product);
+  const askLabel = language === "ar" ? ASK_AVAILABILITY.ar : ASK_AVAILABILITY.en;
   const imageUrl = product.image || FALLBACK_IMAGE;
 
   const handleAddToCart = (e) => {
@@ -110,11 +115,18 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
 
       {/* ── Card Content Area ── */}
       <div className={`flex flex-col flex-1 min-w-0 ${isList ? "pt-0" : "pt-4"} px-1 pb-1`}>
-        {inStock && (
-          <span className="mb-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            {language === "ar" ? "متوفر" : "In stock"}
+        {reference ? (
+          <span className="mb-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+            {askLabel}
           </span>
+        ) : (
+          inStock && (
+            <span className="mb-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {language === "ar" ? "متوفر" : "In stock"}
+            </span>
+          )
         )}
 
         {/* Product Title in Almarai Font */}
