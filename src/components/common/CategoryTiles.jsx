@@ -1,31 +1,21 @@
 import { Link } from "react-router-dom";
 import { pathToUrl } from "../../utils/categoryTree";
 
-// Tile with a 2x2 collage of real products from the category (like a basket of items).
+// Tile with ONE real product photo from the category. No collage: a category card
+// shows a single image, and shows nothing when the category has no photo yet.
 function Collage({ pics, name }) {
-  const list = pics.slice(0, 4);
-  if (!list.length) {
+  const src = pics && pics[0];
+  if (!src) {
     return <div className="w-full h-full bg-teal-50" />;
   }
-  if (list.length < 4) {
-    return (
-      <img
-        src={list[0]}
-        alt={name}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-full object-contain p-3"
-      />
-    );
-  }
   return (
-    <div className="grid grid-cols-2 grid-rows-2 w-full h-full gap-1 p-2">
-      {list.map((src, i) => (
-        <div key={i} className="rounded-xl bg-white overflow-hidden flex items-center justify-center">
-          <img src={src} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
-        </div>
-      ))}
-    </div>
+    <img
+      src={src}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      className="w-full h-full object-contain p-3"
+    />
   );
 }
 
