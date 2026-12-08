@@ -37,6 +37,21 @@ async function fetchAll() {
   return rows.filter((p) => p && p.hidden !== true);
 }
 
+// The index only decides WHICH products match (names). Price, stock and every other
+// visible field are read live for the few rows returned, so results never show stale data.
+async function liveRow(raw) {
+  try {
+    const res = await fetch(API + "/" + encodeURIComponent(raw.id), { headers: { accept: "application/json" } });
+    if (res.status === 404) return null; // deleted since the index was built
+    if (!res.ok) return raw;
+    const row = await res.json();
+    if (!row || row.hidden === true) return null;
+    return row;
+  } catch {
+    return raw; // backend hiccup: keep the indexed copy rather than fail the search
+  }
+}
+
 // One index per warm function instance, shared by every request it serves.
 async function getEntries() {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.entries;
@@ -81,9 +96,10 @@ export default async function handler(req, res) {
     const hit = searchIndex(index, q, MAX_RESULTS);
     const total = hit.items.length;
     const pages = Math.max(1, Math.ceil(total / limit));
-    const data = hit.items.slice((page - 1) * limit, page * limit).map((e) => e.raw);
-    // Identical queries are answered from the CDN edge for a few minutes.
-    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+    const slice = hit.items.slice((page - 1) * limit, page * limit).map((e) => e.raw);
+    const data = (await Promise.all(slice.map(liveRow))).filter(Boolean);
+    // Fresh price/stock on every call: no CDN or browser caching of results.
+    res.setHeader("Cache-Control", "no-store");
     res.status(200).json({
       success: true,
       query: q,
