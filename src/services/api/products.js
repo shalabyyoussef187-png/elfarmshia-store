@@ -81,7 +81,8 @@ export const loadCatalog = () => {
         const res = await axios.get(`${API_BASE_URL}/products`, { params: { page, limit: LIMIT } });
         out.push(...(res.data?.data || []));
       }
-      return out;
+      // المنتجات المخفية من لوحة التحكم ما تظهرش في المتجر (حماية إضافية لو الباك إند رجّعها)
+      return out.filter((p) => p && p.hidden !== true);
     })().catch((e) => {
       catalogPromise = null;
       throw e;
@@ -128,7 +129,9 @@ export const fetchProducts = async ({
   if (!body?.success || !Array.isArray(body.data)) {
     throw new Error("Unexpected response from the products API");
   }
-  return { data: body.data, pagination: body.pagination || null };
+  // نفس الحماية: استبعاد أي منتج مخفي لو وصل في الرد
+  const visible = body.data.filter((p) => p && p.hidden !== true);
+  return { data: visible, pagination: body.pagination || null };
 };
 
 /**
@@ -169,7 +172,8 @@ export const getProductById = async (id) => {
     // in { success, data }), so accept both shapes.
     const body = response.data;
     const item = body?.data && body?.success ? body.data : body;
-    if (item && item.id && item.name) {
+    // المنتج المخفي بيتعامل كأنه مش موجود (صفحته تطلع 404/غير موجود)
+    if (item && item.id && item.name && item.hidden !== true) {
       return transformProduct(item);
     }
   } catch (err) {
