@@ -18,11 +18,13 @@ function readCache() {
 
 // Returns { tree, products, ready }. The tree shows at once from the last visit,
 // then refreshes when the catalog arrives.
-export function useCategoryTree() {
+export function useCategoryTree(enabled = true) {
   const [tree, setTree] = useState(() => readCache());
   const [products, setProducts] = useState(null);
 
   useEffect(() => {
+    // A search page does not need the catalog for this: it is answered by the server.
+    if (!enabled) return undefined;
     let off = false;
     loadCatalog()
       .then((all) => {
@@ -41,7 +43,7 @@ export function useCategoryTree() {
     return () => {
       off = true;
     };
-  }, []);
+  }, [enabled]);
 
   return { tree, products, ready: !!products };
 }

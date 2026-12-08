@@ -15,7 +15,7 @@ import SourceRequest from "../components/common/SourceRequest";
 import ProductCard from "../components/common/ProductCard";
 import CategoryTiles from "../components/common/CategoryTiles";
 import { useCategoryTree } from "../hooks/useCategoryTree";
-import { loadCatalog, transformProduct } from "../services/api/products";
+import { loadCatalog, searchProducts, transformProduct } from "../services/api/products";
 import { buildEntry, searchIndex } from "../utils/catalogSearch";
 import { findNode } from "../utils/categoryTree";
 
@@ -46,15 +46,41 @@ const Products = () => {
 
   const [all, setAll] = useState(null);
   const [error, setError] = useState(false);
-  const { tree } = useCategoryTree();
+  // Set when the list came from the server search, so we do not search again here.
+  const [serverHit, setServerHit] = useState(null);
+  const { tree } = useCategoryTree(!q);
 
+  // Browsing needs the catalog; a search does not. A search is answered by
+  // /api/search, so the page shows results without waiting for 15,000+ products to
+  // download first. If the endpoint is unavailable it falls back to the catalog.
   const load = () => {
     setError(false);
+    if (q) {
+      let alive = true;
+      searchProducts(q)
+        .then((hit) => {
+          if (!alive) return;
+          setServerHit({ approx: hit.approx });
+          setAll(hit.data);
+        })
+        .catch(() => {
+          if (!alive) return;
+          setServerHit(null);
+          loadCatalog()
+            .then((raw) => alive && setAll(raw))
+            .catch(() => alive && setError(true));
+        });
+      return () => {
+        alive = false;
+      };
+    }
+    setServerHit(null);
     loadCatalog()
       .then((raw) => setAll(raw))
       .catch(() => setError(true));
+    return undefined;
   };
-  useEffect(load, []);
+  useEffect(load, [q]);
 
   useEffect(() => {
     setSearchInput(q);
@@ -82,13 +108,16 @@ const Products = () => {
   const catNode = tree && catPath.length ? findNode(tree, catPath) : null;
 
   // Step 1: search (all departments), then the chosen category.
-  const searchHit = useMemo(() => (q && all ? searchIndex(entries, q, Infinity) : null), [all, entries, q]);
+  const searchHit = useMemo(
+    () => (q && all && !serverHit ? searchIndex(entries, q, Infinity) : null),
+    [all, entries, q, serverHit]
+  );
   const searched = useMemo(() => {
     if (!all) return [];
     const list = searchHit ? searchHit.items.map((e) => e.raw) : all;
     return list.map(transformProduct);
   }, [all, searchHit]);
-  const approx = !!searchHit?.approx;
+  const approx = serverHit ? !!serverHit.approx : !!searchHit?.approx;
   const inCat = (p) => !cat || p.category === cat || (p.category || "").startsWith(cat + SEP);
   const base = useMemo(() => searched.filter(inCat), [searched, cat]);
   // Departments in the search results, for the "search in" scope chips.

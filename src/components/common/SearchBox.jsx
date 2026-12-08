@@ -3,8 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Search } from "lucide-react";
-import { API_BASE_URL } from "../../services/api/products";
+import { API_BASE_URL, searchProducts } from "../../services/api/products";
 import { buildEntry, searchIndex } from "../../utils/catalogSearch";
+
+// A product row from the API -> the shape the suggestion list renders.
+const suggestionOf = (p) => ({
+  id: p.id,
+  name: p.name,
+  price: parseFloat(p.price) || 0,
+  img: p.imageThumbnailUrl || p.imageUrl || null,
+  out: p.isAvailable === false || p.quantity === 0,
+});
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23f1f5f4'/></svg>";
@@ -86,14 +95,24 @@ export default function SearchBox({
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        const index = await loadIndex();
+        // Answered by the server, so suggestions do not wait for the catalog download.
+        const hit = await searchProducts(term, { limit: 30 });
         if (cancelled) return;
-        const res = searchIndex(index, term, 30);
-        setItems(res.items);
-        setApprox(res.approx);
+        setItems(hit.data.map(suggestionOf));
+        setApprox(hit.approx);
         setActive(-1);
       } catch {
-        if (!cancelled) setItems([]);
+        // Endpoint unavailable (local dev, older deploy): fall back to the in-browser index.
+        try {
+          const index = await loadIndex();
+          if (cancelled) return;
+          const res = searchIndex(index, term, 30);
+          setItems(res.items);
+          setApprox(res.approx);
+          setActive(-1);
+        } catch {
+          if (!cancelled) setItems([]);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -207,10 +226,7 @@ export default function SearchBox({
             setQ(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => {
-            setOpen(true);
-            loadIndex().catch(() => {});
-          }}
+          onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           className={`w-full h-11 text-sm text-gray-800 bg-gray-100/80 border border-gray-200/60 rounded-full outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/30 placeholder-gray-400 ${
             isRtl ? "pr-10 pl-4" : "pl-10 pr-4"

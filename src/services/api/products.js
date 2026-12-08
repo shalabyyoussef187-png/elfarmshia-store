@@ -4,6 +4,22 @@ import { PLACEHOLDER_IMAGE } from "../../utils/placeholder";
 
 export const API_BASE_URL = "https://elfarmshia-backend.vercel.app/api";
 
+// Server-side search (see api/search.js). It runs the same matching code as this
+// file, but keeps the catalog on the server, so the browser does not have to
+// download 15,000+ products before it can answer one query.
+export const SEARCH_URL = "/api/search";
+export const MAX_SEARCH_RESULTS = 60;
+
+// Build the server-side index in the background so the first search is already warm.
+export const warmSearch = () => axios.get(SEARCH_URL, { params: { warm: 1 }, timeout: 20000 }).catch(() => {});
+
+export const searchProducts = async (term, { limit = MAX_SEARCH_RESULTS, page = 1 } = {}) => {
+  const res = await axios.get(SEARCH_URL, { params: { q: term, limit, page }, timeout: 15000 });
+  const body = res.data;
+  if (!body || !Array.isArray(body.data)) throw new Error("Unexpected search response");
+  return { data: body.data, approx: !!body.approx, pagination: body.pagination || null };
+};
+
 const FALLBACK_IMAGE = PLACEHOLDER_IMAGE;
 
 /**
@@ -97,8 +113,26 @@ export const fetchProducts = async ({
   brand = "",
   search = "",
 } = {}) => {
-  // Text search: match on the full catalog (Arabic, digits, typos), same as the header suggestions.
+  // Text search: answered by the server (/api/search) so the browser does not have to
+  // download the whole catalog first. If that endpoint is not reachable (local dev,
+  // an older deploy) it falls back to matching the in-browser catalog.
   if (search) {
+    try {
+      const hit = await searchProducts(search, { limit: MAX_SEARCH_RESULTS });
+      let found = hit.data;
+      if (category) found = found.filter((p) => p.category === category);
+      if (brand) found = found.filter((p) => p.brand === brand);
+      const total = found.length;
+      const pages = Math.max(1, Math.ceil(total / limit));
+      const start = (page - 1) * limit;
+      return {
+        data: found.slice(start, start + limit),
+        pagination: { total, page, pages, limit, next: page < pages ? page + 1 : null, prev: page > 1 ? page - 1 : null },
+        approx: hit.approx,
+      };
+    } catch (err) {
+      console.warn("Server search unavailable, searching the catalog in the browser:", err.message);
+    }
     try {
       const all = await loadCatalog();
       const entries = all.map((p) => ({ ...buildEntry(p), raw: p }));
@@ -113,7 +147,7 @@ export const fetchProducts = async ({
         pagination: { total, page, pages, limit, next: page < pages ? page + 1 : null, prev: page > 1 ? page - 1 : null },
       };
     } catch (err) {
-      console.warn("Catalog search failed, using server search:", err.message);
+      console.warn("Catalog search failed too, using the plain API search:", err.message);
     }
   }
 
