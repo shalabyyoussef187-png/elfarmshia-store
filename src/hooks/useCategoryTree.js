@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { loadCatalog } from "../services/api/products";
 import { buildTree, summarize } from "../utils/categoryTree";
 
-const KEY = "catTree-v1";
+const KEY = "catTree-v2";
 let memo = null;
 
 function readCache() {
