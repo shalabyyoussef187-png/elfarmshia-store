@@ -4,7 +4,7 @@ const SEP = " - ";
 export const pathToUrl = (path) => "/browse/" + path.map(encodeURIComponent).join("/");
 
 function newNode(name, path) {
-  return { name, path, count: 0, children: new Map(), direct: [], pics: [], brands: new Set() };
+  return { name, path, count: 0, children: new Map(), direct: [], pics: [] };
 }
 
 // Keep the tree small enough to cache: only what the tiles show.
@@ -15,7 +15,6 @@ export function buildTree(products) {
     const parts = String(p.category).split(SEP).map((s) => s.trim()).filter(Boolean);
     if (!parts.length) continue;
     const pic = p.imageThumbnailUrl || p.imageUrl || null;
-    const brand = p.brand || "";
     const ok = p.isAvailable !== false && p.quantity !== 0;
     let node = root;
     node.count += 1;
@@ -26,9 +25,9 @@ export function buildTree(products) {
         node.children.set(name, child);
       }
       child.count += 1;
-      if (pic && ok && child.pics.length < 1 && !child.brands.has(brand)) {
+      // Up to four different photos from the category, for the 2x2 tile.
+      if (pic && ok && child.pics.length < 4 && !child.pics.includes(pic)) {
         child.pics.push(pic);
-        child.brands.add(brand);
       }
       node = child;
     });
