@@ -1,21 +1,47 @@
 import { Link } from "react-router-dom";
 import { pathToUrl } from "../../utils/categoryTree";
 
-// Tile with ONE real product photo from the category. No collage: a category card
-// shows a single image, and shows nothing when the category has no photo yet.
+// Tile with a 2x2 basket of real product photos from the category.
+// Fewer than four photos fill the same grid without leaving an empty square.
 function Collage({ pics, name }) {
-  const src = pics && pics[0];
-  if (!src) {
+  const list = (pics || []).filter(Boolean).slice(0, 4);
+  if (!list.length) {
     return <div className="w-full h-full bg-teal-50" />;
   }
+  if (list.length === 1) {
+    return (
+      <img
+        src={list[0]}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-contain p-3"
+      />
+    );
+  }
   return (
-    <img
-      src={src}
-      alt={name}
-      loading="lazy"
-      decoding="async"
-      className="w-full h-full object-contain p-3"
-    />
+    <div
+      className={`grid grid-cols-2 w-full h-full gap-1 p-2 ${
+        list.length > 2 ? "grid-rows-2" : "grid-rows-1"
+      }`}
+    >
+      {list.map((src, i) => (
+        <div
+          key={i}
+          className={`rounded-xl bg-white overflow-hidden flex items-center justify-center ${
+            list.length === 3 && i === 2 ? "col-span-2" : ""
+          }`}
+        >
+          <img
+            src={src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-contain"
+          />
+        </div>
+      ))}
+    </div>
   );
 }
 
