@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { pathToUrl } from "../../utils/categoryTree";
+import { subcategoryLabel } from "../../utils/subcategoryLabels";
 
 // Tile with a 2x2 basket of real product photos from the category.
 // Fewer than four photos fill the same grid without leaving an empty square.
@@ -59,7 +60,7 @@ export default function CategoryTiles({ nodes, isRtl, countLabel, hrefFor }) {
           </div>
           <div className="px-3 py-2.5 text-center" dir={isRtl ? "rtl" : "ltr"}>
             <p className="text-[13px] sm:text-sm font-extrabold text-emerald-950 leading-snug line-clamp-2 min-h-[2.4em]">
-              {n.name}
+              {subcategoryLabel(n.name, isRtl)}
             </p>
             <p className="mt-0.5 text-[11px] font-semibold text-teal-700">{countLabel(n.count)}</p>
           </div>
