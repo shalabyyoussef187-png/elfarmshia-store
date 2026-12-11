@@ -4,6 +4,14 @@ import { PLACEHOLDER_IMAGE } from "../../utils/placeholder";
 
 export const API_BASE_URL = "https://elfarmshia-backend.vercel.app/api";
 
+// The API stores one `category` string per product and adds `categoryPath`
+// ("القسم - القسم الفرعي"). Every list, tree and filter in the app works on the
+// full path, so the catalog is normalised once, here.
+const withCategoryPath = (p) =>
+  p && p.categoryPath && p.categoryPath !== p.category
+    ? { ...p, dbCategory: p.category, category: p.categoryPath }
+    : p;
+
 const FALLBACK_IMAGE = PLACEHOLDER_IMAGE;
 
 /**
@@ -38,7 +46,9 @@ export const transformProduct = (product) => ({
   usageInstructions:    product.usageInstructions || "",
   warnings:             product.warnings || "",
   productInfo:          product.productInfo || "",
-  category:             product.category || null,
+  category:             product.categoryPath || product.category || null,
+  parentCategory:       product.parentCategory || null,
+  subcategory:          product.subcategory || null,
   brand:                product.brand || null,
   price:                parseFloat(product.price) || 0,
   originalPrice:        computeOriginalPrice(product),
@@ -75,11 +85,11 @@ export const loadCatalog = () => {
       // If the catalog ever outgrows it, the remaining pages are fetched after.
       const LIMIT = 2000;
       const first = await axios.get(`${API_BASE_URL}/products`, { params: { page: 1, limit: LIMIT } });
-      const out = [...(first.data?.data || [])];
+      const out = [...(first.data?.data || [])].map(withCategoryPath);
       const pages = first.data?.pagination?.pages || 1;
       for (let page = 2; page <= pages; page += 1) {
         const res = await axios.get(`${API_BASE_URL}/products`, { params: { page, limit: LIMIT } });
-        out.push(...(res.data?.data || []));
+        out.push(...(res.data?.data || []).map(withCategoryPath));
       }
       return out;
     })().catch((e) => {
@@ -118,7 +128,9 @@ export const fetchProducts = async ({
   }
 
   const params = { page, limit };
-  if (category) params.category = category;
+  // The server filters on the stored `category` value, which is the main
+  // category; a sub-category path is narrowed down after the response.
+  if (category) params.category = String(category).split(" - ")[0];
   if (brand) params.brand = brand;
   if (search) params.search = search;
 
@@ -128,7 +140,12 @@ export const fetchProducts = async ({
   if (!body?.success || !Array.isArray(body.data)) {
     throw new Error("Unexpected response from the products API");
   }
-  return { data: body.data, pagination: body.pagination || null };
+  let data = body.data;
+  if (category && String(category).includes(" - ")) {
+    const exact = data.filter((p) => (p.categoryPath || p.category) === category);
+    if (exact.length) data = exact;
+  }
+  return { data: data.map(withCategoryPath), pagination: body.pagination || null };
 };
 
 /**
