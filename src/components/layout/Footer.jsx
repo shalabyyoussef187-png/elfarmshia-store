@@ -5,7 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { useToast } from "../../context/ToastContext";
 import { Mail, Truck, ShieldCheck, RotateCcw, Headphones, Phone, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import logoImg from "../../assets/logo-transparent.png";
+import logoImg from "../../assets/logo-transparent.webp";
 import { sourceLink } from "../common/SourceRequest";
 import { FREE_SHIPPING_MIN } from "../../utils/shipping";
 
