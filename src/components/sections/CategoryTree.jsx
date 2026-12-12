@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pill, Bone, Leaf, Dumbbell, HeartPulse, Sparkles, Package, Baby, ChevronLeft, ChevronRight } from "lucide-react";
-import { loadCatalog } from "../../services/api/products";
+import { fetchCategoryTree } from "../../services/api/products";
 
 // Main groups built ONLY from the real store categories (the `category` value of each product).
 const GROUPS = [
@@ -62,11 +62,19 @@ export default function CategoryTree({ language = "en" }) {
 
   useEffect(() => {
     let off = false;
-    loadCatalog()
-      .then((all) => {
+    fetchCategoryTree()
+      .then(({ parents }) => {
         if (off) return;
         const c = {};
-        for (const p of all) c[p.category] = (c[p.category] || 0) + 1;
+        for (const p of parents || []) {
+          c[p.name] = (c[p.name] || 0) + (p.count || 0);
+          for (const ch of p.children || []) {
+            // Keyed by the full path and by the bare sub-category name, so both
+            // shapes used below resolve to the same number.
+            c[ch.path] = (c[ch.path] || 0) + (ch.count || 0);
+            c[ch.name] = (c[ch.name] || 0) + (ch.count || 0);
+          }
+        }
         setCounts(c);
         try {
           localStorage.setItem("catCounts", JSON.stringify(c));
