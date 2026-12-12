@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Home as HomeIcon } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { useCategoryTree } from "../hooks/useCategoryTree";
 import { findNode, pathToUrl } from "../utils/categoryTree";
-import { transformProduct } from "../services/api/products";
+import { fetchProducts, transformProduct } from "../services/api/products";
 import CategoryTiles from "../components/common/CategoryTiles";
 import ProductCard from "../components/common/ProductCard";
 
@@ -28,7 +28,7 @@ export default function Browse() {
         }),
     [params]
   );
-  const { tree, products } = useCategoryTree();
+  const { tree } = useCategoryTree();
   const [shown, setShown] = useState(PAGE);
   const key = path.join(" - ");
   const [lastKey, setLastKey] = useState(key);
@@ -38,10 +38,23 @@ export default function Browse() {
   }
 
   const node = tree ? findNode(tree, path) : null;
-  const direct = useMemo(
-    () => (products ? products.filter((p) => p.category === key).map(transformProduct) : null),
-    [products, key]
-  );
+  // Products of this exact category, fetched from the API (bounded page).
+  const [direct, setDirect] = useState(null);
+  useEffect(() => {
+    let off = false;
+    setDirect(null);
+    if (!key) return undefined;
+    fetchProducts({ page: 1, limit: 200, category: key })
+      .then((res) => {
+        if (!off) setDirect(res.data.map(transformProduct));
+      })
+      .catch(() => {
+        if (!off) setDirect([]);
+      });
+    return () => {
+      off = true;
+    };
+  }, [key]);
 
   const countLabel = (n) => (isRtl ? `${n} منتج` : `${n} items`);
   const Sep = isRtl ? ChevronLeft : ChevronRight;
