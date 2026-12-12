@@ -96,7 +96,11 @@
         background: linear-gradient(90deg, transparent, #d4af37, transparent);
         animation: splashLine .8s .7s ease-out both;
       }
-      #splash .splash-video { width: 100%; height: 100%; object-fit: contain; }
+      #splash .splash-video {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: contain; background: #0b3011; z-index: 2;
+      }
+      @media (max-aspect-ratio: 1/1) { #splash .splash-video { object-fit: cover; } }
       @keyframes splashPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
       @keyframes splashUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
       @keyframes splashLine { from { width: 0; opacity: 0; } to { width: 120px; opacity: 1; } }
@@ -116,23 +120,16 @@
     </div>
     <script>
       (function () {
-        // فيديو الشاشة الافتتاحية (اختياري): حط الملف في public/ وحط اسمه هنا، مثال:
-        // var SPLASH_VIDEO = "/splash-dark.webm";
-        var SPLASH_VIDEO = "";
+        // فيديو الشاشة الافتتاحية. سيبها فاضية ("") لاستخدام الأنيميشن الـCSS.
+        var SPLASH_VIDEO = "/splash-dark.webm";
         var el = document.getElementById("splash");
         if (!el) return;
         var seen = false;
         try { seen = !!sessionStorage.getItem("splashSeen"); } catch (e) {}
         if (seen) { el.remove(); return; }
         try { sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
-        if (SPLASH_VIDEO) {
-          el.innerHTML = '<video class="splash-video" src="' + SPLASH_VIDEO +
-            '" autoplay muted playsinline preload="auto"></video>';
-        }
         var reduced = false;
         try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-        var MIN = reduced ? 600 : 900;
-        var MAX = reduced ? 1400 : 3000;
         var start = Date.now(), done = false;
         function hide() {
           if (done) return;
@@ -140,10 +137,34 @@
           el.classList.add("splash-hide");
           setTimeout(function () { if (el.parentNode) el.remove(); }, 500);
         }
-        function ready() { setTimeout(hide, Math.max(0, MIN - (Date.now() - start))); }
-        setTimeout(hide, MAX);
-        if (document.readyState === "complete") ready();
-        else window.addEventListener("load", ready, { once: true });
+        // الأنيميشن الـCSS: يشتغل لو مفيش فيديو أو الفيديو فشل
+        function cssTiming() {
+          var MIN = reduced ? 600 : 900;
+          var MAX = reduced ? 1400 : 3000;
+          function ready() { setTimeout(hide, Math.max(0, MIN - (Date.now() - start))); }
+          setTimeout(hide, MAX);
+          if (document.readyState === "complete") ready();
+          else window.addEventListener("load", ready, { once: true });
+        }
+        if (SPLASH_VIDEO && !reduced) {
+          var v = document.createElement("video");
+          v.className = "splash-video";
+          v.src = SPLASH_VIDEO;
+          v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto";
+          v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("autoplay", "");
+          var failed = function () {
+            if (v) { v.remove(); v = null; }
+            cssTiming();
+          };
+          v.addEventListener("error", failed);
+          el.appendChild(v);
+          var pr = v.play();
+          if (pr && pr.catch) pr.catch(failed);
+          v.addEventListener("ended", hide);
+          setTimeout(hide, 3400); // لو الحدث مش جه لأي سبب
+        } else {
+          cssTiming();
+        }
       })();
     </script>
     <div id="root">
