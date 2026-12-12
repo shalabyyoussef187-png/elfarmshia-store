@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import ProductCard from "../components/common/ProductCard";
 import { Link } from "react-router-dom";
-import { loadCatalog, transformProduct } from "../services/api/products";
+import { fetchProducts, transformProduct } from "../services/api/products";
 import {
   Tag,
   Clock,
@@ -25,7 +25,9 @@ const Offers = () => {
   const [error, setError] = useState(false);
   const load = () => {
     setError(false);
-    loadCatalog().then((raw) => setAll(raw.map(transformProduct))).catch(() => setError(true));
+    fetchProducts({ page: 1, limit: 400, offersOnly: true })
+      .then((res) => setAll(res.data.map(transformProduct)))
+      .catch(() => setError(true));
   };
   useEffect(load, []);
   const allDiscounted = (all || []).filter(
