@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadCatalog } from "../services/api/products";
-import { buildTree, summarize } from "../utils/categoryTree";
+import { fetchCategoryTree } from "../services/api/products";
 
 const KEY = "catTree-v2";
 let memo = null;
@@ -16,23 +15,48 @@ function readCache() {
   return memo;
 }
 
+const node = (name, path, count, pics, children) => ({
+  name,
+  path,
+  count: count || 0,
+  pics: pics || [],
+  children: children || [],
+});
+
+// The API returns the whole tree (counts + a few real product photos per node)
+// in one small request, so no page has to download the 17,545-product catalogue.
+const fromServer = ({ parents, total }) =>
+  node(
+    "",
+    [],
+    total || (parents || []).reduce((sum, p) => sum + (p.count || 0), 0),
+    [],
+    (parents || []).map((p) =>
+      node(
+        p.name,
+        [p.name],
+        p.count,
+        p.pics,
+        (p.children || []).map((c) => node(c.name, [p.name, c.name], c.count, c.pics, []))
+      )
+    )
+  );
+
 // Returns { tree, products, ready }. The tree shows at once from the last visit,
-// then refreshes when the catalog arrives.
+// then refreshes from the server.
 export function useCategoryTree() {
   const [tree, setTree] = useState(() => readCache());
-  const [products, setProducts] = useState(null);
 
   useEffect(() => {
     let off = false;
-    loadCatalog()
-      .then((all) => {
+    fetchCategoryTree()
+      .then((data) => {
         if (off) return;
-        const s = summarize(buildTree(all));
-        memo = s;
-        setTree(s);
-        setProducts(all);
+        const next = fromServer(data);
+        memo = next;
+        setTree(next);
         try {
-          localStorage.setItem(KEY, JSON.stringify(s));
+          localStorage.setItem(KEY, JSON.stringify(next));
         } catch {
           /* storage full: ignore */
         }
@@ -43,5 +67,5 @@ export function useCategoryTree() {
     };
   }, []);
 
-  return { tree, products, ready: !!products };
+  return { tree, products: null, ready: !!tree };
 }
