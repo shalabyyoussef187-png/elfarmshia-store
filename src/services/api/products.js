@@ -175,26 +175,3 @@ export const getProductById = async (id) => {
   const all = await fetchAllProducts(50);
   return all.find((p) => String(p.id) === String(id) || String(p._id) === String(id)) || null;
 };
-
-// Temporary: kept so the pages that still use it keep building until they are
-// switched to the paged API (removed in the next commit).
-let catalogPromise = null;
-export const loadCatalog = () => {
-  if (!catalogPromise) {
-    catalogPromise = (async () => {
-      const LIMIT = 2000;
-      const first = await axios.get(`${API_BASE_URL}/products`, { params: { page: 1, limit: LIMIT } });
-      const out = [...(first.data?.data || [])].map(withCategoryPath);
-      const pages = first.data?.pagination?.pages || 1;
-      for (let page = 2; page <= pages; page += 1) {
-        const res = await axios.get(`${API_BASE_URL}/products`, { params: { page, limit: LIMIT } });
-        out.push(...(res.data?.data || []).map(withCategoryPath));
-      }
-      return out;
-    })().catch((e) => {
-      catalogPromise = null;
-      throw e;
-    });
-  }
-  return catalogPromise;
-};
