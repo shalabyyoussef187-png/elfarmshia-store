@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import heritageImg from "../assets/portsaid_pharmacy_heritage.png";
+import heritageImg from "../assets/portsaid_pharmacy_heritage.webp";
 
 const About = () => {
   const { language } = useLanguage();
