@@ -1,13 +1,31 @@
 import { Link } from "react-router-dom";
 import { pathToUrl } from "../../utils/categoryTree";
 import { subcategoryLabel } from "../../utils/subcategoryLabels";
+import { categoryIcon } from "../../utils/categoryIcons";
+
+// A tile needs at least three real product photos to read as a basket of this
+// category's products. With fewer it shows the category's icon instead: one
+// stray photo (often a product filed in the wrong section) or an empty box is
+// worse than a clean icon in the store's own colours.
+const MIN_PHOTOS = 3;
+
+function Glyph({ name, parent }) {
+  const Icon = categoryIcon(name, parent);
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-amber-200/70 sm:h-24 sm:w-24">
+        <Icon size={36} strokeWidth={1.6} className="text-emerald-800" aria-hidden="true" />
+      </span>
+    </div>
+  );
+}
 
 // Tile with a 2x2 basket of real product photos from the category.
 // Fewer than four photos fill the same grid without leaving an empty square.
-function Collage({ pics, name }) {
+function Collage({ pics, name, parent }) {
   const list = (pics || []).filter(Boolean).slice(0, 4);
-  if (!list.length) {
-    return <div className="w-full h-full bg-teal-50" />;
+  if (list.length < MIN_PHOTOS) {
+    return <Glyph name={name} parent={parent} />;
   }
   if (list.length === 1) {
     return (
@@ -49,23 +67,28 @@ function Collage({ pics, name }) {
 export default function CategoryTiles({ nodes, isRtl, countLabel, hrefFor }) {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-      {nodes.map((n) => (
-        <Link
-          key={n.path.join("/")}
-          to={hrefFor ? hrefFor(n.path) : pathToUrl(n.path)}
-          className="group block rounded-2xl bg-white border border-teal-100 shadow-sm active:scale-[0.98] transition overflow-hidden"
-        >
-          <div className="aspect-square w-full bg-gradient-to-br from-teal-50 to-emerald-50">
-            <Collage pics={n.pics} name={n.name} />
-          </div>
-          <div className="px-3 py-2.5 text-center" dir={isRtl ? "rtl" : "ltr"}>
-            <p className="text-[13px] sm:text-sm font-extrabold text-emerald-950 leading-snug line-clamp-2 min-h-[2.4em]">
-              {subcategoryLabel(n.name, isRtl)}
-            </p>
-            <p className="mt-0.5 text-[11px] font-semibold text-teal-700">{countLabel(n.count)}</p>
-          </div>
-        </Link>
-      ))}
+      {nodes.map((n) => {
+        const path = n.path || [n.name];
+        const name = path[path.length - 1] || n.name;
+        const parent = path.length > 1 ? path[0] : "";
+        return (
+          <Link
+            key={path.join("/")}
+            to={hrefFor ? hrefFor(path) : pathToUrl(path)}
+            className="group block rounded-2xl bg-white border border-teal-100 shadow-sm active:scale-[0.98] transition overflow-hidden"
+          >
+            <div className="aspect-square w-full bg-gradient-to-br from-teal-50 to-emerald-50">
+              <Collage pics={n.pics} name={name} parent={parent} />
+            </div>
+            <div className="px-3 py-2.5 text-center" dir={isRtl ? "rtl" : "ltr"}>
+              <p className="text-[13px] sm:text-sm font-extrabold text-emerald-950 leading-snug line-clamp-2 min-h-[2.4em]">
+                {subcategoryLabel(n.name, isRtl)}
+              </p>
+              <p className="mt-0.5 text-[11px] font-semibold text-teal-700">{countLabel(n.count)}</p>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }
