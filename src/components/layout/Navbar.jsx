@@ -16,7 +16,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { getStoredUser, clearAuth } from "../../services/api/auth";
 import Avatar from "../common/Avatar";
 import ConfirmModal from "../common/ConfirmModal";
-import logoImg from "../../assets/logo-transparent.png";
+import logoImg from "../../assets/logo-transparent.webp";
 
 const Navbar = () => {
   const navigate = useNavigate();
