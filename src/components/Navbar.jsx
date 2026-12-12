@@ -9,7 +9,7 @@ import {
   IoCart,
 } from "react-icons/io5";
 import { useCart } from "../context/CartContext";
-import logoImg from "../assets/logo-transparent.png";
+import logoImg from "../assets/logo-transparent.webp";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
