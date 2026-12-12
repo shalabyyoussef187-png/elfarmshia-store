@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { Link, useSearchParams, useLocation, useNavigationType } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import {
@@ -15,12 +15,17 @@ import SourceRequest from "../components/common/SourceRequest";
 import ProductCard from "../components/common/ProductCard";
 import CategoryTiles from "../components/common/CategoryTiles";
 import { useCategoryTree } from "../hooks/useCategoryTree";
-import { loadCatalog, transformProduct } from "../services/api/products";
-import { buildEntry, searchIndex } from "../utils/catalogSearch";
+import { fetchProducts, transformProduct, countProducts, maxPriceOf, fetchBrandNames } from "../services/api/products";
 import { findNode } from "../utils/categoryTree";
 
 const SEP = " - ";
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 24;
+const SORT_PARAMS = {
+  "price-low": "price_asc",
+  "price-high": "price_desc",
+  discount: "discount",
+  available: "available",
+};
 const catHref = (path) => "/products?category=" + encodeURIComponent(path.join(SEP));
 
 const Products = () => {
@@ -44,98 +49,132 @@ const Products = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
 
-  const [all, setAll] = useState(null);
+  const [products, setProducts] = useState([]);
+  const [pagination, setPagination] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [brandNames, setBrandNames] = useState([]);
+  const [facets, setFacets] = useState({ maxPrice: 0, offers: 0, scopes: [] });
   const { tree } = useCategoryTree();
-
-  const load = () => {
-    setError(false);
-    loadCatalog()
-      .then((raw) => setAll(raw))
-      .catch(() => setError(true));
-  };
-  useEffect(load, []);
 
   useEffect(() => {
     setSearchInput(q);
     setPage(1);
   }, [q, catParam]);
 
-  const entries = useMemo(
-    () => (all ? all.map((p) => ({ ...buildEntry(p), raw: p })) : []),
-    [all]
-  );
-
-  // Only accept a category that exists in the catalog. A bare sub-category name
-  // (e.g. from an old link) is resolved to its full path.
-  const cat = useMemo(() => {
-    if (!catParam || !all) return "";
-    if (all.some((p) => p.category === catParam || (p.category || "").startsWith(catParam + SEP))) return catParam;
-    for (const p of all) {
-      const parts = (p.category || "").split(SEP);
-      const i = parts.indexOf(catParam);
-      if (i > 0) return parts.slice(0, i + 1).join(SEP);
+  // Resolve the category against the real tree: a bare sub-category name (from an
+  // old link) becomes its full "Parent - Child" path.
+  const findPathByName = (node, name) => {
+    for (const child of node?.children || []) {
+      if (child.name === name) return child.path.join(SEP);
+      const deeper = findPathByName(child, name);
+      if (deeper) return deeper;
     }
     return "";
-  }, [catParam, all]);
+  };
+  const cat = useMemo(() => {
+    if (!catParam || !tree) return "";
+    const parts = catParam.split(SEP);
+    if (parts.length > 1) return findNode(tree, parts) ? catParam : findPathByName(tree, parts[parts.length - 1]);
+    return findPathByName(tree, catParam);
+  }, [catParam, tree]);
   const catPath = cat ? cat.split(SEP) : [];
   const catNode = tree && catPath.length ? findNode(tree, catPath) : null;
-
-  // Step 1: search (all departments), then the chosen category.
-  const searchHit = useMemo(() => (q && all ? searchIndex(entries, q, Infinity) : null), [all, entries, q]);
-  const searched = useMemo(() => {
-    if (!all) return [];
-    const list = searchHit ? searchHit.items.map((e) => e.raw) : all;
-    return list.map(transformProduct);
-  }, [all, searchHit]);
-  const approx = !!searchHit?.approx;
-  const inCat = (p) => !cat || p.category === cat || (p.category || "").startsWith(cat + SEP);
-  const base = useMemo(() => searched.filter(inCat), [searched, cat]);
-  // Departments in the search results, for the "search in" scope chips.
-  const scopes = useMemo(() => {
-    if (!q) return [];
-    const m = new Map();
-    searched.forEach((p) => {
-      const top = (p.category || "").split(SEP)[0];
-      if (top) m.set(top, (m.get(top) || 0) + 1);
-    });
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [searched, q]);
   const topCat = catPath[0] || "";
 
-  const brands = useMemo(() => {
-    const m = new Map();
-    base.forEach((p) => p.brand && m.set(p.brand, (m.get(p.brand) || 0) + 1));
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [base]);
+  const departmentView = !q && !cat && !showAll;
+  const sortParam = SORT_PARAMS[sortBy] || "";
 
-  const priceCap = useMemo(() => {
-    const top = base.reduce((m, p) => Math.max(m, p.price || 0), 0);
-    return Math.max(100, Math.ceil(top / 50) * 50);
-  }, [base]);
+  // One page of products. Filtering, sorting and paging all happen on the API,
+  // so the browser never downloads the whole 17,545-product catalogue.
+  const load = useCallback(async () => {
+    if (departmentView) {
+      setProducts([]);
+      setPagination(null);
+      setError(false);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError(false);
+    try {
+      const res = await fetchProducts({
+        page,
+        limit: PAGE_SIZE,
+        category: cat,
+        brand,
+        search: q,
+        availability,
+        offersOnly,
+        maxPrice,
+        sort: sortParam,
+      });
+      setProducts(res.data.map(transformProduct));
+      setPagination(res.pagination);
+    } catch {
+      setProducts([]);
+      setPagination(null);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [departmentView, page, cat, brand, q, availability, offersOnly, maxPrice, sortParam]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  // Filter panel numbers: the highest price in scope, how many offers, and how
+  // many results each department holds. Each is a one-product count request.
+  useEffect(() => {
+    let off = false;
+    const scope = { category: cat || undefined, search: q || undefined };
+    Promise.all([maxPriceOf(scope), countProducts({ ...scope, offersOnly: true })])
+      .then(([mx, offers]) => {
+        if (!off) setFacets((f) => ({ ...f, maxPrice: mx, offers }));
+      })
+      .catch(() => {});
+    if (!q || !tree) {
+      setFacets((f) => ({ ...f, scopes: [] }));
+      return () => {
+        off = true;
+      };
+    }
+    Promise.all(
+      (tree.children || []).map((d) =>
+        countProducts({ search: q, category: d.path.join(SEP) })
+          .then((n) => [d.name, n])
+          .catch(() => [d.name, 0])
+      )
+    )
+      .then((rows) => {
+        if (!off) setFacets((f) => ({ ...f, scopes: rows.filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]) }));
+      })
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [q, cat, tree]);
+
+  useEffect(() => {
+    let off = false;
+    fetchBrandNames()
+      .then((names) => {
+        if (!off) setBrandNames(names);
+      })
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, []);
+
+  const priceCap = Math.max(100, Math.ceil((facets.maxPrice || 0) / 50) * 50);
   const effMax = maxPrice == null ? priceCap : Math.min(maxPrice, priceCap);
-
-  const offersCount = base.filter((p) => p.discount > 0 || (p.originalPrice && p.originalPrice > p.price)).length;
-  const inStockOf = (p) => p.isAvailable !== false && p.quantity !== 0;
-
-  const filtered = useMemo(() => {
-    let list = base.filter((p) => {
-      if (brand && p.brand !== brand) return false;
-      if (availability === "instock" && !inStockOf(p)) return false;
-      if (availability === "outofstock" && inStockOf(p)) return false;
-      if (offersOnly && !(p.discount > 0 || (p.originalPrice && p.originalPrice > p.price))) return false;
-      if (p.price > effMax) return false;
-      return true;
-    });
-    const pct = (p) =>
-      p.discount > 0 ? p.discount : p.originalPrice > p.price ? (1 - p.price / p.originalPrice) * 100 : 0;
-    list = [...list];
-    if (sortBy === "price-low") list.sort((a, b) => a.price - b.price);
-    else if (sortBy === "price-high") list.sort((a, b) => b.price - a.price);
-    else if (sortBy === "discount") list.sort((a, b) => pct(b) - pct(a));
-    else if (sortBy === "available") list.sort((a, b) => inStockOf(b) - inStockOf(a));
-    return list;
-  }, [base, brand, availability, offersOnly, effMax, sortBy]);
+  const total = pagination?.total ?? 0;
+  const totalPages = Math.max(1, pagination?.pages || 1);
+  const shown = products;
+  const offersCount = facets.offers;
+  const scopes = facets.scopes;
 
   const filtersActive = !!brand || availability !== "all" || offersOnly || maxPrice != null;
   const resetFilters = () => {
@@ -156,14 +195,11 @@ const Products = () => {
     // eslint-disable-next-line
   }, [catParam]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const shown = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-
   // Back from a product: same page, same scroll.
   const listKey = "products2:" + location.pathname + location.search;
   const restored = useRef(false);
   useEffect(() => {
-    if (restored.current || !all || navType !== "POP") return;
+    if (restored.current || navType !== "POP") return;
     restored.current = true;
     try {
       const raw = JSON.parse(sessionStorage.getItem(listKey) || "null");
@@ -172,7 +208,7 @@ const Products = () => {
         setTimeout(() => window.scrollTo(0, raw.y || 0), 60);
       }
     } catch { /* ignore */ }
-  }, [all, navType, listKey]);
+  }, [navType, listKey]);
   useEffect(() => {
     const save = () => {
       if (window.location.pathname !== location.pathname) return;
@@ -209,7 +245,6 @@ const Products = () => {
     return out;
   };
 
-  const departmentView = !q && !cat && !showAll;
   const countLabel = (n) => (isRtl ? `${n} منتج` : `${n} items`);
   const money = isRtl ? "ج.م" : "EGP";
 
@@ -314,13 +349,13 @@ const Products = () => {
       </div>
 
       {/* Brand */}
-      {brands.length > 0 && (
+      {brandNames.length > 0 && (
         <div className="pt-4 border-t border-gray-100">
           <h3 className="text-xs font-extrabold text-gray-900 mb-2">{isRtl ? "الماركة" : "Brand"}</h3>
           <div className="max-h-48 overflow-y-auto space-y-0.5">
             <Radio name="brand" checked={brand === ""} onChange={() => setBrand("")} label={isRtl ? "كل الماركات" : "All brands"} />
-            {brands.map(([b, n]) => (
-              <Radio key={b} name="brand" checked={brand === b} onChange={() => setBrand(b)} label={b} count={n} />
+            {brandNames.map((b) => (
+              <Radio key={b} name="brand" checked={brand === b} onChange={() => setBrand(b)} label={b} />
             ))}
           </div>
         </div>
@@ -451,20 +486,15 @@ const Products = () => {
                     {filtersActive && <span className="w-2 h-2 rounded-full bg-teal-600" />}
                   </button>
                   <p className="text-xs text-gray-500 font-bold">
-                    {all ? (
+                    {!loading && !error ? (
                       <>
-                        <span className="font-black text-teal-700">{filtered.length}</span> {isRtl ? "منتج" : "products"}
+                        <span className="font-black text-teal-700">{total}</span> {isRtl ? "منتج" : "products"}
                       </>
                     ) : (
                       isRtl ? "جاري التحميل..." : "Loading..."
                     )}
                   </p>
                 </div>
-                {approx && q && (
-                  <p className="w-full text-[11px] font-bold text-amber-700">
-                    {isRtl ? `مفيش صنف اسمه فيه «${q}» — دي أقرب الأصناف` : `Nothing matches "${q}" exactly — closest items`}
-                  </p>
-                )}
                 <div className="flex items-center gap-2 sm:gap-3">
                   <select
                     value={sortBy}
@@ -506,7 +536,7 @@ const Products = () => {
                     to={"/products?search=" + encodeURIComponent(q)}
                     className={`shrink-0 px-3.5 py-2 rounded-full border text-xs font-extrabold ${!topCat ? "bg-teal-600 border-teal-600 text-white" : "bg-white border-gray-200 text-gray-700 hover:border-teal-300"}`}
                   >
-                    {isRtl ? "كل الأقسام" : "All"} ({searched.length})
+                    {isRtl ? "كل الأقسام" : "All"} ({total})
                   </Link>
                   {scopes.map(([name, n]) => (
                     <Link
@@ -550,7 +580,7 @@ const Products = () => {
                 </div>
               )}
 
-              {!all && (
+              {loading && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[1, 2, 3, 4, 5, 6].map((i) => (
                     <div key={i} className="h-96 rounded-3xl bg-white border border-gray-100 animate-pulse" />
@@ -558,7 +588,7 @@ const Products = () => {
                 </div>
               )}
 
-              {all && filtered.length === 0 && (
+              {!loading && !error && total === 0 && (
                 <div className="bg-white rounded-3xl p-10 text-center border border-gray-100">
                   <h3 className="text-lg font-black text-emerald-950 mb-2">
                     {isRtl ? "لا توجد منتجات تطابق اختيارك" : "No matching products found"}
@@ -573,7 +603,7 @@ const Products = () => {
                 </div>
               )}
 
-              {all && shown.length > 0 && (
+              {shown.length > 0 && (
                 <>
                   <div
                     className={
@@ -651,7 +681,7 @@ const Products = () => {
               onClick={() => setFiltersOpen(false)}
               className="mt-5 w-full py-3 rounded-2xl bg-teal-600 text-white font-black text-sm"
             >
-              {isRtl ? `عرض ${filtered.length} منتج` : `Show ${filtered.length} products`}
+              {isRtl ? `عرض ${total} منتج` : `Show ${total} products`}
             </button>
           </div>
         </div>
