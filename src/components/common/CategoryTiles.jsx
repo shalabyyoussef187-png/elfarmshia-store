@@ -12,9 +12,11 @@ const MIN_PHOTOS = 3;
 function Glyph({ name, parent }) {
   const Icon = categoryIcon(name, parent);
   return (
-    <div className="flex h-full w-full items-center justify-center">
-      <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-amber-200/70 sm:h-24 sm:w-24">
-        <Icon size={36} strokeWidth={1.6} className="text-emerald-800" aria-hidden="true" />
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
+      <span className="absolute -top-7 -left-7 h-20 w-20 rounded-full bg-emerald-100/70" aria-hidden="true" />
+      <span className="absolute -right-5 -bottom-8 h-24 w-24 rounded-full bg-amber-100/60" aria-hidden="true" />
+      <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-amber-200/80">
+        <Icon size={42} strokeWidth={1.5} className="text-emerald-800" aria-hidden="true" />
       </span>
     </div>
   );
