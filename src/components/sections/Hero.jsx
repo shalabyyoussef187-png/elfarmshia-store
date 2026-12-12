@@ -20,12 +20,12 @@ import {
   useTransform,
   AnimatePresence,
 } from "framer-motion";
-import heroImage from "../../assets/hero2.png";
-import catVitamins from "../../assets/cat_vitamins.png";
-import catSupplements from "../../assets/cat_supplements.png";
-import catSkincare from "../../assets/cat_skincare.png";
-import catBabycare from "../../assets/cat_babycare.png";
-import catPersonalcare from "../../assets/cat_personalcare.png";
+import heroImage from "../../assets/hero2.webp";
+import catVitamins from "../../assets/cat_vitamins.webp";
+import catSupplements from "../../assets/cat_supplements.webp";
+import catSkincare from "../../assets/cat_skincare.webp";
+import catBabycare from "../../assets/cat_babycare.webp";
+import catPersonalcare from "../../assets/cat_personalcare.webp";
 
 /* ── Count-Up Hook ── */
 function useCountUp(target, duration = 1400, start = false) {
