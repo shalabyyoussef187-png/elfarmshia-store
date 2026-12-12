@@ -1,9 +1,9 @@
 import CategoryCard from "../common/CategoryCard";
-import iconVitB from "../../assets/icon_vit_b.png";
-import iconHairVit from "../../assets/icon_hair_vit.png";
-import iconVitC from "../../assets/icon_vit_c.png";
-import iconMultiVit from "../../assets/icon_multi_vit.png";
-import iconGeneralVit from "../../assets/icon_general_vit.png";
+import iconVitB from "../../assets/icon_vit_b.webp";
+import iconHairVit from "../../assets/icon_hair_vit.webp";
+import iconVitC from "../../assets/icon_vit_c.webp";
+import iconMultiVit from "../../assets/icon_multi_vit.webp";
+import iconGeneralVit from "../../assets/icon_general_vit.webp";
 import { Leaf } from "lucide-react";
 
 // Categories with premium green vector icons matching the reference screenshot:
