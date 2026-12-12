@@ -1,8 +1,7 @@
 name: images
-# Re-run after enabling GitHub Actions for this repository.
+# Rebuild the oversized storefront images as WebP, and restore the splash videos
+# from the base64 chunks in tools/. Runs when this file changes.
 
-# One-off: rebuild the storefront's oversized PNGs as WebP (hero, category
-# tiles, vitamin icons, logo) and commit them. Runs when this file changes.
 on:
   push:
     paths:
@@ -16,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Convert PNGs to WebP
         run: |
           set -e
@@ -33,10 +33,22 @@ jobs:
           convert portsaid_pharmacy_heritage.png -resize 800x -quality 70 portsaid_pharmacy_heritage.webp
           convert ../../public/logo.png -resize 256x ../../public/logo.png
           ls -l *.webp
-      - name: Commit the WebP files
+
+      - name: Restore the splash videos from the base64 chunks
+        run: |
+          set -e
+          if ls tools/splash-b64-1.txt >/dev/null 2>&1; then
+            cat tools/splash-b64-1.txt tools/splash-b64-2.txt tools/splash-b64-3.txt | base64 -d > /tmp/splash.bin
+            head -c 247029 /tmp/splash.bin > public/splash-dark.webm
+            tail -c 281592 /tmp/splash.bin > public/splash-light.webm
+            rm -f tools/splash-b64-1.txt tools/splash-b64-2.txt tools/splash-b64-3.txt
+            ls -l public/splash-dark.webm public/splash-light.webm
+          fi
+
+      - name: Commit
         run: |
           git config user.name "farmashia-bot"
           git config user.email "farmashia-bot@users.noreply.github.com"
           git add -A
-          git commit -m "Storefront: WebP versions of hero, category and icon images" || echo "nothing to commit"
+          git commit -m "Storefront: splash videos restored from the base64 chunks" || echo "nothing to commit"
           git push
