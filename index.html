@@ -68,8 +68,84 @@
         color: #94a3b8;
       }
     </style>
+
+    <!-- شاشة الافتتاح (تظهر مرة واحدة في أول زيارة) -->
+    <style>
+      #splash {
+        position: fixed; inset: 0; z-index: 10000;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 16px; overflow: hidden;
+        background: radial-gradient(120% 90% at 50% 38%, #1b5e20 0%, #123f18 55%, #082b0e 100%);
+        font-family: 'Almarai', system-ui, sans-serif;
+        transition: opacity .45s ease, visibility .45s ease;
+      }
+      #splash.splash-hide { opacity: 0; visibility: hidden; }
+      #splash .splash-card {
+        width: 104px; height: 104px; border-radius: 26px; background: #fdf9ef;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 18px 40px rgba(0,0,0,.35);
+        animation: splashPop .9s cubic-bezier(.2,.8,.25,1) both;
+      }
+      #splash .splash-card img { width: 78px; height: 78px; object-fit: contain; }
+      #splash .splash-name {
+        color: #f7e9c3; font-weight: 800; font-size: 20px; letter-spacing: .02em;
+        animation: splashUp .7s .35s ease-out both;
+      }
+      #splash .splash-line {
+        height: 2px; width: 120px;
+        background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        animation: splashLine .8s .7s ease-out both;
+      }
+      #splash .splash-video { width: 100%; height: 100%; object-fit: contain; }
+      @keyframes splashPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+      @keyframes splashUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes splashLine { from { width: 0; opacity: 0; } to { width: 120px; opacity: 1; } }
+      #splash.splash--light { background: radial-gradient(120% 90% at 50% 38%, #fffdf6 0%, #f7f1e3 65%, #efe6d2 100%); }
+      #splash.splash--light .splash-name { color: #1b5e20; }
+      #splash.splash--light .splash-card { background: #fff; box-shadow: 0 16px 34px rgba(27,94,32,.16); }
+      @media (prefers-reduced-motion: reduce) {
+        #splash .splash-card, #splash .splash-name, #splash .splash-line { animation: none !important; }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" dir="rtl">
+      <div class="splash-card"><img src="/logo.png" alt="الفرمشية" /></div>
+      <div class="splash-name">صيدلية الفرمشية</div>
+      <div class="splash-line"></div>
+    </div>
+    <script>
+      (function () {
+        // فيديو الشاشة الافتتاحية (اختياري): حط الملف في public/ وحط اسمه هنا، مثال:
+        // var SPLASH_VIDEO = "/splash-dark.webm";
+        var SPLASH_VIDEO = "";
+        var el = document.getElementById("splash");
+        if (!el) return;
+        var seen = false;
+        try { seen = !!sessionStorage.getItem("splashSeen"); } catch (e) {}
+        if (seen) { el.remove(); return; }
+        try { sessionStorage.setItem("splashSeen", "1"); } catch (e) {}
+        if (SPLASH_VIDEO) {
+          el.innerHTML = '<video class="splash-video" src="' + SPLASH_VIDEO +
+            '" autoplay muted playsinline preload="auto"></video>';
+        }
+        var reduced = false;
+        try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        var MIN = reduced ? 600 : 900;
+        var MAX = reduced ? 1400 : 3000;
+        var start = Date.now(), done = false;
+        function hide() {
+          if (done) return;
+          done = true;
+          el.classList.add("splash-hide");
+          setTimeout(function () { if (el.parentNode) el.remove(); }, 500);
+        }
+        function ready() { setTimeout(hide, Math.max(0, MIN - (Date.now() - start))); }
+        setTimeout(hide, MAX);
+        if (document.readyState === "complete") ready();
+        else window.addEventListener("load", ready, { once: true });
+      })();
+    </script>
     <div id="root">
       <div id="initial-loader">
         <div style="position: relative;">
