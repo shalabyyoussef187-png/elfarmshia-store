@@ -1,50 +1,24 @@
 import SourceRequest from "./SourceRequest";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import { Search } from "lucide-react";
-import { API_BASE_URL } from "../../services/api/products";
-import { buildEntry, searchIndex } from "../../utils/catalogSearch";
+import { fetchProducts } from "../../services/api/products";
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23f1f5f4'/></svg>";
 
-// ---- Catalog index (loaded once, kept in memory and in sessionStorage) ----
-const INDEX_KEY = "search-index-v4";
-let indexPromise = null;
-
-function loadIndex() {
-  if (indexPromise) return indexPromise;
-  indexPromise = (async () => {
-    try {
-      const cached = sessionStorage.getItem(INDEX_KEY);
-      if (cached) return JSON.parse(cached);
-    } catch {
-      /* ignore */
-    }
-    const out = [];
-    let page = 1;
-    let pages = 1;
-    do {
-      const res = await axios.get(`${API_BASE_URL}/products`, { params: { page, limit: 2000 } });
-      pages = res.data?.pagination?.pages || 1;
-      for (const p of res.data?.data || []) {
-        out.push(buildEntry(p));
-      }
-      page += 1;
-    } while (page <= pages);
-    try {
-      sessionStorage.setItem(INDEX_KEY, JSON.stringify(out));
-    } catch {
-      /* storage full or unavailable: keep in memory only */
-    }
-    return out;
-  })().catch((e) => {
-    indexPromise = null;
-    throw e;
-  });
-  return indexPromise;
-}
+// ---- Suggestions come from the API: one small request per typed term, no
+// catalogue download. ----
+const loadSuggestions = async (term) => {
+  const { data } = await fetchProducts({ page: 1, limit: 8, search: term });
+  return data.map((p) => ({
+    id: p.id,
+    name: p.name,
+    price: parseFloat(p.price) || 0,
+    img: p.imageThumbnailUrl || p.imageUrl || null,
+    out: p.isAvailable === false || p.quantity === 0,
+  }));
+};
 
 /**
  * Search box with live suggestions.
@@ -86,18 +60,17 @@ export default function SearchBox({
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        const index = await loadIndex();
+        const list = await loadSuggestions(term);
         if (cancelled) return;
-        const res = searchIndex(index, term, 30);
-        setItems(res.items);
-        setApprox(res.approx);
+        setItems(list);
+        setApprox(false);
         setActive(-1);
       } catch {
         if (!cancelled) setItems([]);
       } finally {
         if (!cancelled) setLoading(false);
       }
-    }, 150);
+    }, 180);
     return () => {
       cancelled = true;
       clearTimeout(timer);
@@ -207,10 +180,7 @@ export default function SearchBox({
             setQ(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => {
-            setOpen(true);
-            loadIndex().catch(() => {});
-          }}
+          onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
           className={`w-full h-11 text-sm text-gray-800 bg-gray-100/80 border border-gray-200/60 rounded-full outline-none focus:bg-white focus:ring-2 focus:ring-teal-500/30 placeholder-gray-400 ${
             isRtl ? "pr-10 pl-4" : "pl-10 pr-4"
