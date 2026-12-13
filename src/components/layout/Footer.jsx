@@ -63,6 +63,7 @@ const Footer = () => {
         { name: isRtl ? "سياسة الشحن والتوصيل" : "Shipping & delivery", path: "/shipping" },
         { name: isRtl ? "الإرجاع والاستبدال" : "Returns & refunds", path: "/returns" },
         { name: isRtl ? "الأسئلة الشائعة" : "FAQ", path: "/faq" },
+        { name: isRtl ? "تحليل الجسم وخطة غذائية" : "Body analysis & diet plan", path: "/inbody" },
         { name: isRtl ? "تواصل معنا" : "Contact us", path: "/contact" },
       ],
     },
