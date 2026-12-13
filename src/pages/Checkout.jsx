@@ -1,4 +1,4 @@
-import { PLACEHOLDER_IMAGE } from "../utils/placeholder";
+import ProductImage from "../components/common/ProductImage";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -509,10 +509,11 @@ const Checkout = () => {
                   {cartItems.map((item) => (
                     <div key={item.id} className="flex gap-3">
                       <div className="w-16 h-16 rounded-lg bg-gray-100 overflow-hidden shrink-0">
-                        <img
-                          src={item.image || PLACEHOLDER_IMAGE}
+                        <ProductImage
+                          product={item}
                           alt={item.name}
                           className="w-full h-full object-contain p-1"
+                          glyphSize="sm"
                         />
                       </div>
                       <div className="flex-1 min-w-0">
