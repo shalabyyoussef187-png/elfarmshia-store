@@ -12,6 +12,7 @@ import PageTransition from "./components/common/PageTransition";
 import Preloader from "./components/common/Preloader";
 import Navbar from "./components/layout/Navbar";
 import Wishlist from "./pages/Wishlist";
+import InBody from "./pages/InBody";
 import BlogPost from "./pages/BlogPost";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
@@ -58,6 +59,7 @@ function AppContent() {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/inbody" element={<InBody />} />
             <Route path="/offers" element={<Offers />} />
             <Route path="/pharmacies" element={<Pharmacies />} />
 
