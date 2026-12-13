@@ -4,10 +4,8 @@ import { ShoppingCart, Check, Heart, Minus, Plus } from "lucide-react";
 import { toggleWishlist as toggleSaved, useWishlist } from "../../utils/wishlist";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { PLACEHOLDER_IMAGE } from "../../utils/placeholder";
+import ProductImage from "./ProductImage";
 import { isReferenceItem, ASK_AVAILABILITY } from "../../utils/referenceItem";
-
-const FALLBACK_IMAGE = PLACEHOLDER_IMAGE;
 
 /**
  * Pristine Light Luxury Glass Product Card
@@ -27,7 +25,6 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
   // instead of claiming the item is in stock.
   const reference = isReferenceItem(product);
   const askLabel = language === "ar" ? ASK_AVAILABILITY.ar : ASK_AVAILABILITY.en;
-  const imageUrl = product.image || FALLBACK_IMAGE;
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -93,15 +90,12 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
           ) : null;
         })()}
 
-        {/* Product Image */}
-        <img
-          src={imageUrl}
+        {/* Product Image — or the category's icon when the catalogue has no photo */}
+        <ProductImage
+          product={product}
           alt={product.name}
           className="w-full h-full object-contain filter drop-shadow-md transition-transform duration-700 ease-out group-hover:scale-108"
           loading="lazy"
-          onError={(e) => {
-            e.target.src = FALLBACK_IMAGE;
-          }}
         />
 
         {!inStock && (
