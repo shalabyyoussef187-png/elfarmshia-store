@@ -10,6 +10,7 @@ import {
   X,
   ShoppingCart,
   LogOut,
+  Activity,
 } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useLanguage } from "../../context/LanguageContext";
@@ -67,6 +68,7 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
+    { name: t("nav.inbody"), path: "/inbody" },
     { name: t("nav.about"), path: "/about" },
     { name: t("nav.offers"), path: "/offers" },
     { name: t("nav.products"), path: "/products" },
@@ -140,16 +142,22 @@ const Navbar = () => {
             <div className="flex items-center gap-1 bg-gray-100/80 p-1 h-10 rounded-full border border-gray-200/50">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
+                const isInBody = link.path === "/inbody";
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-4 h-8 flex items-center justify-center rounded-full text-xs font-bold transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "bg-white text-teal-700 shadow-xs shadow-gray-900/10"
-                        : "text-gray-700 hover:text-teal-700 hover:bg-white/60"
+                    className={`px-3.5 h-8 flex items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer ${
+                      isInBody
+                        ? isActive
+                          ? "bg-emerald-700 text-white shadow-xs"
+                          : "bg-emerald-600/10 text-emerald-800 hover:bg-emerald-700 hover:text-white"
+                        : isActive
+                          ? "bg-white text-teal-700 shadow-xs shadow-gray-900/10"
+                          : "text-gray-700 hover:text-teal-700 hover:bg-white/60"
                     }`}
                   >
+                    {isInBody && <Activity size={13} strokeWidth={2.6} />}
                     {link.name}
                   </Link>
                 );
@@ -243,8 +251,13 @@ const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 onClick={toggleMenu}
-                className="px-4 py-3 rounded-2xl text-base font-semibold text-gray-800 hover:bg-teal-50 hover:text-teal-700 transition-all"
+                className={`px-4 py-3 rounded-2xl text-base font-semibold transition-all ${
+                  link.path === "/inbody"
+                    ? "flex items-center gap-2.5 bg-emerald-700 text-white shadow-sm hover:bg-emerald-800"
+                    : "text-gray-800 hover:bg-teal-50 hover:text-teal-700"
+                }`}
               >
+                {link.path === "/inbody" && <Activity size={18} strokeWidth={2.4} />}
                 {link.name}
               </Link>
             ))}
