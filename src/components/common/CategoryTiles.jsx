@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { pathToUrl } from "../../utils/categoryTree";
 import { subcategoryLabel } from "../../utils/subcategoryLabels";
-import { categoryIcon } from "../../utils/categoryIcons";
+import CategoryGlyph from "./CategoryGlyph";
 
 // A tile needs at least three real product photos to read as a basket of this
 // category's products. With fewer it shows the category's icon instead: one
@@ -9,25 +9,12 @@ import { categoryIcon } from "../../utils/categoryIcons";
 // worse than a clean icon in the store's own colours.
 const MIN_PHOTOS = 3;
 
-function Glyph({ name, parent }) {
-  const Icon = categoryIcon(name, parent);
-  return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
-      <span className="absolute -top-7 -left-7 h-20 w-20 rounded-full bg-emerald-100/70" aria-hidden="true" />
-      <span className="absolute -right-5 -bottom-8 h-24 w-24 rounded-full bg-amber-100/60" aria-hidden="true" />
-      <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-amber-200/80">
-        <Icon size={42} strokeWidth={1.5} className="text-emerald-800" aria-hidden="true" />
-      </span>
-    </div>
-  );
-}
-
 // Tile with a 2x2 basket of real product photos from the category.
 // Fewer than four photos fill the same grid without leaving an empty square.
 function Collage({ pics, name, parent }) {
   const list = (pics || []).filter(Boolean).slice(0, 4);
   if (list.length < MIN_PHOTOS) {
-    return <Glyph name={name} parent={parent} />;
+    return <CategoryGlyph name={name} parent={parent} />;
   }
   if (list.length === 1) {
     return (
