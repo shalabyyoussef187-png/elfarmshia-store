@@ -1,4 +1,4 @@
-import { PLACEHOLDER_IMAGE } from "../utils/placeholder";
+import ProductImage from "../components/common/ProductImage";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -157,10 +157,11 @@ const Cart = () => {
                             </button>
 
                             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-slate-50 border border-gray-100 p-1.5 sm:p-2 shrink-0 overflow-hidden flex items-center justify-center">
-                              <img
-                                src={item.image || PLACEHOLDER_IMAGE}
+                              <ProductImage
+                                product={item}
                                 alt={item.name}
                                 className="w-full h-full object-contain"
+                                glyphSize="sm"
                               />
                             </div>
 
