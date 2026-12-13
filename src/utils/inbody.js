@@ -374,6 +374,7 @@ export const SUPPLEMENTS = [
     caution: "مش بديل عن البروتين من الأكل. لو عندك مشكلة في الكلى استشير الطبيب قبل أي مكمل بروتين.",
     searches: ["بروتين", "whey"],
     fallbackIds: ["b31009c7-1e4b-48cf-952b-5fe0696379fc", "0bd4b5eb-9828-4fa9-a940-db994353e5f4"],
+    exclude: ["كيدز", "kids", "kid", "children", "junior", "أطفال", "اطفال", "رضع", "baby"],
     show: ({ goal }) => goal !== "maintain",
   },
   {
@@ -383,6 +384,7 @@ export const SUPPLEMENTS = [
     caution: "الجرعة بتتحدد على حسب نتيجة التحليل. اعمل تحليل ٢٥-هيدروكسي فيتامين د واسأل الصيدلي أو الطبيب.",
     searches: ["vitamin d3", "فيتامين د3"],
     fallbackIds: ["7e5bb66d-dcd1-4d17-8ddb-8fbd85a89136", "5298f2e8-abda-4d70-b338-3930d6bd2c9d"],
+    exclude: ["كيدز", "kids", "kid", "children", "junior", "أطفال", "اطفال", "رضع", "baby", "أمبول", "امبول", "ampoule", "injection", "حقن", "200000", "200,000", "500000", "نقط", "drops"],
     show: () => true,
   },
   {
@@ -392,6 +394,7 @@ export const SUPPLEMENTS = [
     caution: "لو بتاخد مضاد تخثر أو عندك عملية قريبة، راجع الطبيب قبل الاستخدام.",
     searches: ["fish oil", "اوميجا 3"],
     fallbackIds: ["e3b3eabe-9f1e-4f62-af0c-e85458c1fbad", "33c64f3e-123e-4413-9ec7-f2dd4563de38", "20d7fd40-4d5e-4ad4-8267-005b363caa9e"],
+    exclude: ["كيدز", "kids", "kid", "children", "junior", "أطفال", "اطفال", "رضع", "baby", "سيروم", "serum", "كريم", "cream", "ماسك", "mask", "شامبو", "جل", "gel", "مساج", "massage"],
     show: () => true,
   },
   {
@@ -401,6 +404,7 @@ export const SUPPLEMENTS = [
     caution: "ممكن يعمل لين في المعدة بجرعات عالية. مرضى الكلى يرجعوا للطبيب.",
     searches: ["magnesium", "ماغنيسيوم"],
     fallbackIds: ["f4e0e496-7774-40f1-b110-842eace9b2f8"],
+    exclude: ["كيدز", "kids", "children", "أطفال", "اطفال", "كريم", "cream", "رول", "roll", "مساج", "massage", "سبراي", "spray", "معل", "susp", "لبوس", "suppos"],
     show: ({ activity, goal }) => goal === "cut" || ["moderate", "high", "athlete"].includes(activity),
   },
   {
@@ -410,6 +414,7 @@ export const SUPPLEMENTS = [
     caution: "مينفعش تاخده من غير تحليل، والزيادة منه مضرة. للحامل أو مريض الكلى: الطبيب الأول.",
     searches: ["حديد", "iron"],
     fallbackIds: ["876b25ff-cfc7-4072-a6bd-8780b81e4406"],
+    exclude: ["كيدز", "kids", "kid", "children", "أطفال", "اطفال", "رضع", "baby", "شراب", "syrup", "نقط", "drops", "معل", "susp", "أمبول", "امبول", "ampoule"],
     show: ({ sex, bmi, goal }) => sex === "female" && (bmi < 20 || goal === "cut"),
   },
   {
@@ -419,6 +424,7 @@ export const SUPPLEMENTS = [
     caution: "بيزود وزن الماء داخل العضل. لو عندك مشكلة في الكلى استشير الطبيب.",
     searches: ["creatine", "كرياتين"],
     fallbackIds: ["487bc1f2-d861-4eca-89c1-ed0c8308488c", "d438d675-c67b-460d-bb25-32f1790b969f"],
+    exclude: ["كيدز", "kids", "children", "أطفال", "اطفال"],
     show: ({ goal }) => goal === "bulk",
   },
 ];
@@ -427,6 +433,7 @@ export const FAT_BURNERS = {
   title: "منتجات حرق الدهون — الحقيقة بصراحة",
   searches: ["كافيين", "caffeine"],
   fallbackIds: ["c26ec0b0-bcb2-4d13-bb8c-1a90439bccae"],
+  exclude: ["سيروم", "serum", "كريم", "cream", "ماسك", "mask", "شامبو", "أطفال", "اطفال", "كيدز", "kids", "نقط", "drops", "معل", "susp", "اليرجيكس", "allergex"],
   honest: [
     "الكافيين والمنتجات اللي بتتسمى «حارق دهون» تأثيرهم محدود: ممكن يزودوا الحرق في حدود بسيطة جدًا ويرفعوا التركيز مؤقتًا، وبعض الناس بيحسوا بنقص شهية.",
     "مفيش منتج بيحرق دهون من غير عجز في السعرات. لو الأكل مش مظبوط، المنتج مش هيعمل حاجة.",
