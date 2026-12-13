@@ -4,6 +4,7 @@ import { useHomeData } from "../hooks/useHomeData";
 import Hero from "../components/sections/Hero";
 import CategoryHome from "../components/sections/CategoryHome";
 import PurposeChips from "../components/sections/PurposeChips";
+import InBodyBanner from "../components/sections/InBodyBanner";
 import SourceRequest from "../components/common/SourceRequest";
 import PortSaidCard from "../components/sections/PortSaidCard";
 import ProductsSection from "../components/sections/ProductsSection";
@@ -27,6 +28,8 @@ const Home = () => {
     <div className="min-h-screen bg-white -mt-24">
       {/* 1. Categories first, so they show as soon as the store opens */}
       <CategoryHome language={language} />
+
+      <InBodyBanner language={language} />
 
       <PurposeChips language={language} />
       <PortSaidCard language={language} />
