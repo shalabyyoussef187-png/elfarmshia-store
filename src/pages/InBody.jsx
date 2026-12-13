@@ -52,21 +52,22 @@ function useProducts() {
   useEffect(() => {
     let alive = true;
     const groups = [
-      ...C.SUPPLEMENTS.map((s) => ({ id: s.id, searches: s.searches, fallbackIds: s.fallbackIds })),
-      { id: "fatBurner", searches: C.FAT_BURNERS.searches, fallbackIds: C.FAT_BURNERS.fallbackIds },
+      ...C.SUPPLEMENTS.map((s) => ({ id: s.id, searches: s.searches, fallbackIds: s.fallbackIds, exclude: s.exclude })),
+      { id: "fatBurner", searches: C.FAT_BURNERS.searches, fallbackIds: C.FAT_BURNERS.fallbackIds, exclude: C.FAT_BURNERS.exclude },
     ];
+    const blocked = (name, ex) => (ex || []).some((x) => String(name).toLowerCase().includes(x));
     const pick = (p) => ({
       id: p.id,
       name: p.name,
       price: Number(p.price) || 0,
       image: p.imageUrl || p.image || "",
     });
-    const byId = async (id) => {
+    const byId = async (id, exclude) => {
       try {
         const r = await fetch(`${API_BASE_URL}/products/${id}`);
         const b = await r.json();
         const item = b?.data && b?.success ? b.data : b;
-        if (item?.id) return pick(item);
+        if (item?.id && !blocked(item.name, exclude)) return pick(item);
       } catch {
         /* تجاهل: هنخفي المنتج بدل ما نعرض لينك مكسور */
       }
@@ -82,7 +83,9 @@ function useProducts() {
                 `${API_BASE_URL}/products?search=${encodeURIComponent(q)}&limit=12&isAvailable=true`
               );
               const b = await r.json();
-              const rows = (b?.data || []).filter((p) => (p.imageUrl || p.image) && Number(p.price) > 0);
+              const rows = (b?.data || []).filter(
+                (p) => (p.imageUrl || p.image) && Number(p.price) > 0 && !blocked(p.name, g.exclude)
+              );
               if (rows.length) {
                 out[g.id] = rows.slice(0, 2).map(pick);
                 return;
@@ -93,7 +96,7 @@ function useProducts() {
           }
           const fallback = [];
           for (const id of g.fallbackIds || []) {
-            const p = await byId(id);
+            const p = await byId(id, g.exclude);
             if (p) fallback.push(p);
             if (fallback.length >= 2) break;
           }
@@ -433,7 +436,7 @@ export default function InBody() {
 
         {/* ---------------- التقرير ---------------- */}
         {report && (
-          <div id="inbody-print-root" ref={printRef} className="mt-6">
+          <div id="inbody-print-root" ref={printRef} className="mt-6" style={{ scrollMarginTop: 120 }}>
             {/* هيدر الطباعة */}
             <div className="print-only mb-4 border-b-2 border-emerald-800 pb-3">
               <div className="flex items-center justify-between gap-4">
