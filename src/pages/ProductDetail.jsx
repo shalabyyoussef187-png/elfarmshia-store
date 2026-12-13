@@ -1,4 +1,6 @@
 import { PLACEHOLDER_IMAGE } from "../utils/placeholder";
+import CategoryGlyph from "../components/common/CategoryGlyph";
+import { categoryOfProduct } from "../utils/productCategory";
 import { isReferenceItem, ASK_AVAILABILITY } from "../utils/referenceItem";
 import { useParams, Link } from "react-router-dom";
 import { useState, useEffect, useMemo } from "react";
@@ -61,10 +63,12 @@ const ProductDetail = () => {
     if (id) fetchItem();
   }, [id]);
 
-  /* Collect non-null images in order */
+  /* Real photos only: the placeholder stands in for "no photo" */
   const images = useMemo(() => {
     if (!product) return [];
-    return [product.image, product.image2, product.image3].filter(Boolean);
+    return [product.image, product.image2, product.image3].filter(
+      (src) => src && src !== FALLBACK_IMAGE,
+    );
   }, [product]);
 
   if (loading) {
@@ -112,7 +116,7 @@ const ProductDetail = () => {
   // Reference-database drugs: no real stock record, so ask instead of showing a count.
   const reference = isReferenceItem(product);
   const askLabel = isRtl ? ASK_AVAILABILITY.ar : ASK_AVAILABILITY.en;
-  const currentImage = images[activeImg] || FALLBACK_IMAGE;
+  const glyph = categoryOfProduct(product);
 
   return (
     <div className="min-h-screen bg-[#f8faf9] py-10" dir={isRtl ? "rtl" : "ltr"}>
@@ -147,13 +151,17 @@ const ProductDetail = () => {
                 <Heart size={18} className={isWishlisted ? "fill-teal-600 text-teal-600" : "text-teal-600/70"} />
               </button>
 
-              <img
-                key={activeImg}
-                src={currentImage}
-                alt={product.name}
-                className="w-full h-full object-contain filter drop-shadow-lg transition-opacity duration-300"
-                onError={(e) => { e.target.src = FALLBACK_IMAGE; }}
-              />
+              {images.length > 0 ? (
+                <img
+                  key={activeImg}
+                  src={images[activeImg] || images[0]}
+                  alt={product.name}
+                  className="w-full h-full object-contain filter drop-shadow-lg transition-opacity duration-300"
+                  onError={(e) => { e.target.src = FALLBACK_IMAGE; }}
+                />
+              ) : (
+                <CategoryGlyph name={glyph.name} parent={glyph.parent} size="lg" />
+              )}
             </div>
 
             {/* Thumbnail Strip – only shown when there are multiple images */}
