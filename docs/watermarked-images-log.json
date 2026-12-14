@@ -1,0 +1,1134 @@
+{
+  "note": "Product photos removed from the storefront because they show another site's watermark. Each entry keeps the exact ImageKit URL and the products that used it, so the photo can be restored by deleting its URL from src/data/watermarkedImages.js.",
+  "count": 94,
+  "images": [
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0001_GNR-MtuEu.jpg",
+      "products": [
+        {
+          "id": "6cd9d676-fd73-47ad-a762-1440e1de67ad",
+          "name": "Avara 10 mg 30 Tablets"
+        }
+      ],
+      "productId": "6cd9d676-fd73-47ad-a762-1440e1de67ad",
+      "productName": "Avara 10 mg 30 Tablets",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0006_uoTptSPKW.jpg",
+      "products": [
+        {
+          "id": "313b68e5-9a48-4a9d-84e1-1d8076efea6a",
+          "name": "أفارا ( ليفلونوميد ) 20 مجم 30 قرص (Avara ( Leflunomide ) 20 Mg 30 Tab)"
+        }
+      ],
+      "productId": "313b68e5-9a48-4a9d-84e1-1d8076efea6a",
+      "productName": "أفارا ( ليفلونوميد ) 20 مجم 30 قرص (Avara ( Leflunomide ) 20 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0007_U3XQekVnO.jpg",
+      "products": [
+        {
+          "id": "715c0b13-124f-4fe3-bdc9-482ca47f083a",
+          "name": "ديكانست اس ار 20 قرص (Decancit S.r 20 F.c.tab)"
+        }
+      ],
+      "productId": "715c0b13-124f-4fe3-bdc9-482ca47f083a",
+      "productName": "ديكانست اس ار 20 قرص (Decancit S.r 20 F.c.tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/001_9lil-87MDd.jpg",
+      "products": [
+        {
+          "id": "f0c45b23-1a0e-403c-bc2c-4d822ce77ca4",
+          "name": "تاسيجنا نيلوتينيب 200 مجم 28 كبسولة (Tasigna 200 mg)"
+        }
+      ],
+      "productId": "f0c45b23-1a0e-403c-bc2c-4d822ce77ca4",
+      "productName": "تاسيجنا نيلوتينيب 200 مجم 28 كبسولة (Tasigna 200 mg)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/002_k0n0_CvnG.jpg",
+      "products": [
+        {
+          "id": "f80bb152-46ac-4959-840d-178bca82e30f",
+          "name": "كاربوبلاتين 450 مجم / 45 مل 1 فيال ( ميلان ) (Carboplatine 450 Mg / 45 Ml 1 Vial ( Mylan ))"
+        }
+      ],
+      "productId": "f80bb152-46ac-4959-840d-178bca82e30f",
+      "productName": "كاربوبلاتين 450 مجم / 45 مل 1 فيال ( ميلان ) (Carboplatine 450 Mg / 45 Ml 1 Vial ( Mylan ))",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0032_Ef3RzwFFp.jpg",
+      "products": [
+        {
+          "id": "e6c93f67-97e2-48ad-9aa2-2248ec8c78d6",
+          "name": "اوراماكس سبراي للفم 30مل (Oramax Mouth Spray 30 ML)"
+        }
+      ],
+      "productId": "e6c93f67-97e2-48ad-9aa2-2248ec8c78d6",
+      "productName": "اوراماكس سبراي للفم 30مل (Oramax Mouth Spray 30 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0036_22zGQ4rOA.jpg",
+      "products": [
+        {
+          "id": "a13035a3-3fed-4b96-a8ec-a9028a2bf05e",
+          "name": "ترافوديرمال كريم 15 جرام (Travodermal Topical Cream 15 GM)"
+        }
+      ],
+      "productId": "a13035a3-3fed-4b96-a8ec-a9028a2bf05e",
+      "productName": "ترافوديرمال كريم 15 جرام (Travodermal Topical Cream 15 GM)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0038_OmYhJxdYa.jpg",
+      "products": [
+        {
+          "id": "9937dacb-1a97-4ea2-89fa-2c3b2f69346f",
+          "name": "تاموكسيفين 20مجم 20 قرص (Tamoxifen 20mg 20 Tab)"
+        }
+      ],
+      "productId": "9937dacb-1a97-4ea2-89fa-2c3b2f69346f",
+      "productName": "تاموكسيفين 20مجم 20 قرص (Tamoxifen 20mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/003_4y_MCd0A4.jpg",
+      "products": [
+        {
+          "id": "9685893f-7ae0-48c3-aa7a-5ed322a0c124",
+          "name": "بيتميجا 50 مجم 30 قرص (Betmiga 50 Mg 30 Tab)"
+        }
+      ],
+      "productId": "9685893f-7ae0-48c3-aa7a-5ed322a0c124",
+      "productName": "بيتميجا 50 مجم 30 قرص (Betmiga 50 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0042_QM7ZwPd2r.jpg",
+      "products": [
+        {
+          "id": "ed0b2aa1-3df2-4f47-8eee-6034efe8e5e4",
+          "name": "اوركازيد قطرة للعين 10 مل (Orchazid 0.025% Eye Dps. 10 ML)"
+        }
+      ],
+      "productId": "ed0b2aa1-3df2-4f47-8eee-6034efe8e5e4",
+      "productName": "اوركازيد قطرة للعين 10 مل (Orchazid 0.025% Eye Dps. 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/006_2c-ePq2H5.jpg",
+      "products": [
+        {
+          "id": "30bb508d-53a1-428d-8636-4f57cd5a596e",
+          "name": "تيمودال 100 مجم 5 كبسولة (Temodal 100 Mg 5 Cap)"
+        }
+      ],
+      "productId": "30bb508d-53a1-428d-8636-4f57cd5a596e",
+      "productName": "تيمودال 100 مجم 5 كبسولة (Temodal 100 Mg 5 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/007_d5SmQvWL1.jpg",
+      "products": [
+        {
+          "id": "870a89df-a7de-4e02-8de3-9d95fa3aa8af",
+          "name": "رومانتيجرا 20 مجم 4 أقراص (Romantigra 20 Mg 4 Tab)"
+        }
+      ],
+      "productId": "870a89df-a7de-4e02-8de3-9d95fa3aa8af",
+      "productName": "رومانتيجرا 20 مجم 4 أقراص (Romantigra 20 Mg 4 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0083_mMz_tGpw9.jpg",
+      "products": [
+        {
+          "id": "aa5b2b60-2a22-444c-b37c-3e1b7ca69564",
+          "name": "بريمونوكوند قطرة عين 5 مل (Brimonocond 0.2 % Eye Dps. 5 ML)"
+        }
+      ],
+      "productId": "aa5b2b60-2a22-444c-b37c-3e1b7ca69564",
+      "productName": "بريمونوكوند قطرة عين 5 مل (Brimonocond 0.2 % Eye Dps. 5 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0089_5gk79MkiZ.jpg",
+      "products": [
+        {
+          "id": "0b2f248b-c0a6-46a3-9d6d-f6f89ad540ed",
+          "name": "توينزول قطرة للعين 30*0.2مل (Twinzol Eye Drops 30*0.2 ML Sdu)"
+        }
+      ],
+      "productId": "0b2f248b-c0a6-46a3-9d6d-f6f89ad540ed",
+      "productName": "توينزول قطرة للعين 30*0.2مل (Twinzol Eye Drops 30*0.2 ML Sdu)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/008_Pqig2YzSP.jpg",
+      "products": [
+        {
+          "id": "71fca0b9-2898-4b05-9881-b12cb005f824",
+          "name": "جليفك إيماتينيب 400 مجم 30 قرص (Glivec 400 mg)"
+        }
+      ],
+      "productId": "71fca0b9-2898-4b05-9881-b12cb005f824",
+      "productName": "جليفك إيماتينيب 400 مجم 30 قرص (Glivec 400 mg)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/010_-HP8RwA18.jpg",
+      "products": [
+        {
+          "id": "4fd67132-cab6-438b-bfbc-7e5f499d20e5",
+          "name": "تروسباميكسين 20 مجم 20 قرص (Trospamexin 20 Mg 20 Tab)"
+        }
+      ],
+      "productId": "4fd67132-cab6-438b-bfbc-7e5f499d20e5",
+      "productName": "تروسباميكسين 20 مجم 20 قرص (Trospamexin 20 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/010_V2hKdhKGN.jpg",
+      "products": [
+        {
+          "id": "da484825-33bb-4344-83b1-570500c9a319",
+          "name": "ايريوس 5مجم 20 قرص (Aerius 5 MG 20 F.c.tabs)"
+        }
+      ],
+      "productId": "da484825-33bb-4344-83b1-570500c9a319",
+      "productName": "ايريوس 5مجم 20 قرص (Aerius 5 MG 20 F.c.tabs)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0114_aT1FpafRB.jpg",
+      "products": [
+        {
+          "id": "ab9ef491-ebd9-4164-8276-f5a786c762f3",
+          "name": "فارما بريس 2مجم/مل محلول معقم للعين 5 مل (Pharmapress 0.2% Eye Drops 5 Mll)"
+        }
+      ],
+      "productId": "ab9ef491-ebd9-4164-8276-f5a786c762f3",
+      "productName": "فارما بريس 2مجم/مل محلول معقم للعين 5 مل (Pharmapress 0.2% Eye Drops 5 Mll)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/011_KFEoq7B6s.jpg",
+      "products": [
+        {
+          "id": "a20d30a2-ada9-4c88-a15a-a27280e02cfe",
+          "name": "ريسباتيو 20 مجم 20 قرص (Respatio 20 Mg 20 Tab)"
+        }
+      ],
+      "productId": "a20d30a2-ada9-4c88-a15a-a27280e02cfe",
+      "productName": "ريسباتيو 20 مجم 20 قرص (Respatio 20 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/011_RuPnwMQeQ.jpg",
+      "products": [
+        {
+          "id": "608a8889-bb19-4213-af16-28614c905580",
+          "name": "ديكسافين شراب 120 مل (Dexaphen Syrup 120ml)"
+        }
+      ],
+      "productId": "608a8889-bb19-4213-af16-28614c905580",
+      "productName": "ديكسافين شراب 120 مل (Dexaphen Syrup 120ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0121_DRbgYG_lx.jpg",
+      "products": [
+        {
+          "id": "2737b997-85f2-453d-a78f-48e0d59f42b7",
+          "name": "افيروزوليد 100مجم/5مل معلق زجاجة 150 مل (Averozolid 100mg/5ml Susp. 150ml)"
+        }
+      ],
+      "productId": "2737b997-85f2-453d-a78f-48e0d59f42b7",
+      "productName": "افيروزوليد 100مجم/5مل معلق زجاجة 150 مل (Averozolid 100mg/5ml Susp. 150ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0121_iBje4IUZyE.jpg",
+      "products": [
+        {
+          "id": "42da5ce7-c3d8-4fad-b023-26f1aee542f8",
+          "name": "نو-يوريك 100مجم 50 قرص (No-uric 100mg 50 Tab)"
+        }
+      ],
+      "productId": "42da5ce7-c3d8-4fad-b023-26f1aee542f8",
+      "productName": "نو-يوريك 100مجم 50 قرص (No-uric 100mg 50 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/012_M71tRP9Qi.jpg",
+      "products": [
+        {
+          "id": "55ee89f3-f1a9-4c25-84d1-257986cbc48c",
+          "name": "أوريبان 100 مجم / 100 جم شراب 120 مل (Uripan 100 Mg / 100 Gm Syrup 120 Ml)"
+        }
+      ],
+      "productId": "55ee89f3-f1a9-4c25-84d1-257986cbc48c",
+      "productName": "أوريبان 100 مجم / 100 جم شراب 120 مل (Uripan 100 Mg / 100 Gm Syrup 120 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0133_Efj8qI0s1.jpg",
+      "products": [
+        {
+          "id": "85964d45-76e0-4790-8f23-7ccc8e197508",
+          "name": "كلينفا غسول مهبلي 250 مل (Klenva Vag.douche 250 ML)"
+        }
+      ],
+      "productId": "85964d45-76e0-4790-8f23-7ccc8e197508",
+      "productName": "كلينفا غسول مهبلي 250 مل (Klenva Vag.douche 250 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0133_U_AZ_Cuyw.jpg",
+      "products": [
+        {
+          "id": "4227968d-a9e9-48d6-9b6c-dbf35b765397",
+          "name": "اربيدرين 150مجم 10 اقراص (Irbedrin 150mg 10 Tab)"
+        }
+      ],
+      "productId": "4227968d-a9e9-48d6-9b6c-dbf35b765397",
+      "productName": "اربيدرين 150مجم 10 اقراص (Irbedrin 150mg 10 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/013_SmsyGyGH4.jpg",
+      "products": [
+        {
+          "id": "acf9f006-ed1b-4c74-aed8-5d838da34d65",
+          "name": "فلوباديكس 8 مجم 30 كبسولة (Flopadex 8 Mg 30 Cap)"
+        }
+      ],
+      "productId": "acf9f006-ed1b-4c74-aed8-5d838da34d65",
+      "productName": "فلوباديكس 8 مجم 30 كبسولة (Flopadex 8 Mg 30 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/013_l0nHHMDkE.jpg",
+      "products": [
+        {
+          "id": "892d04ea-1bb1-4d7f-99ca-79341e4b8981",
+          "name": "ديلاركس 5مجم 20قرص (Delarex 5mg 20 F.c.tab)"
+        }
+      ],
+      "productId": "892d04ea-1bb1-4d7f-99ca-79341e4b8981",
+      "productName": "ديلاركس 5مجم 20قرص (Delarex 5mg 20 F.c.tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0140_nY_1x69fO.jpg",
+      "products": [
+        {
+          "id": "96affc98-23e6-46e3-a2c9-9caa37fef376",
+          "name": "جود ايف غسول للسيدات 250 مل (Good Eve Intimate Feminine Wash 250 ML)"
+        }
+      ],
+      "productId": "96affc98-23e6-46e3-a2c9-9caa37fef376",
+      "productName": "جود ايف غسول للسيدات 250 مل (Good Eve Intimate Feminine Wash 250 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/014_DqmGsJ4AS.jpg",
+      "products": [
+        {
+          "id": "e1254129-9808-4bab-96e0-5cc384a512c1",
+          "name": "سيمبابروست 8 مجم 30 كبسولة (Sympaprost 8 Mg 30 Cap)"
+        }
+      ],
+      "productId": "e1254129-9808-4bab-96e0-5cc384a512c1",
+      "productName": "سيمبابروست 8 مجم 30 كبسولة (Sympaprost 8 Mg 30 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/017_UgDbZRBhg.jpg",
+      "products": [
+        {
+          "id": "ff270a90-5175-4106-a0d4-00be0a9dd73d",
+          "name": "اليرفين 60مجم 30 قرص (Allerfen 60mg 30 F.c.tab)"
+        }
+      ],
+      "productId": "ff270a90-5175-4106-a0d4-00be0a9dd73d",
+      "productName": "اليرفين 60مجم 30 قرص (Allerfen 60mg 30 F.c.tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/025_JbQjhvH7d.jpg",
+      "products": [
+        {
+          "id": "189d470a-78de-40db-985e-310ddb0f3fef",
+          "name": "أورينيكس 24 كبسولة # (Urinex 24 Cap #)"
+        }
+      ],
+      "productId": "189d470a-78de-40db-985e-310ddb0f3fef",
+      "productName": "أورينيكس 24 كبسولة # (Urinex 24 Cap #)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/025_LIHLkw53i.jpg",
+      "products": [
+        {
+          "id": "afec62e2-4ee4-4cc9-bda0-4f46d49e609d",
+          "name": "فيكسون 180مجم 10 اقراص (Fexon 180mg 10 F.c.tab)"
+        }
+      ],
+      "productId": "afec62e2-4ee4-4cc9-bda0-4f46d49e609d",
+      "productName": "فيكسون 180مجم 10 اقراص (Fexon 180mg 10 F.c.tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/027_1V7LuuVOk.jpg",
+      "products": [
+        {
+          "id": "da4a6cf5-34d9-47a0-b0f2-6814a164622b",
+          "name": "ليفوكتيفان 5مجم 30 قرص (Levoctivan 5mg 30 F.C. Tab)"
+        }
+      ],
+      "productId": "da4a6cf5-34d9-47a0-b0f2-6814a164622b",
+      "productName": "ليفوكتيفان 5مجم 30 قرص (Levoctivan 5mg 30 F.C. Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/030_7otg8-vFYy.jpg",
+      "products": [
+        {
+          "id": "5e6ff401-1121-46d9-a9d3-bed8a56e1e07",
+          "name": "فلكسوفان 20 كبسولة (Flexofan 20 Caps)"
+        }
+      ],
+      "productId": "5e6ff401-1121-46d9-a9d3-bed8a56e1e07",
+      "productName": "فلكسوفان 20 كبسولة (Flexofan 20 Caps)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/030_XJs6fdNyWn.jpg",
+      "products": [
+        {
+          "id": "06738957-2c9a-44ec-bc71-3993a6c52daf",
+          "name": "إيترين 2 مجم 30 قرص (Itrin 2 Mg 30 Tab)"
+        }
+      ],
+      "productId": "06738957-2c9a-44ec-bc71-3993a6c52daf",
+      "productName": "إيترين 2 مجم 30 قرص (Itrin 2 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/032_TwrpW7lrn.jpg",
+      "products": [
+        {
+          "id": "7d3ecb02-98d6-4e2b-a3b3-b3bfa8907dae",
+          "name": "ريلاكسون 30 كبسولة (Relaxon 30 Caps)"
+        }
+      ],
+      "productId": "7d3ecb02-98d6-4e2b-a3b3-b3bfa8907dae",
+      "productName": "ريلاكسون 30 كبسولة (Relaxon 30 Caps)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/035_NwyjSghMY.jpg",
+      "products": [
+        {
+          "id": "7993ef68-c56c-4f33-8933-2d497e064642",
+          "name": "ستاتوريك 40 مجم 30 قرص (Staturic 40 Mg 30 Tab)"
+        }
+      ],
+      "productId": "7993ef68-c56c-4f33-8933-2d497e064642",
+      "productName": "ستاتوريك 40 مجم 30 قرص (Staturic 40 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/038_X2Ym9PyhP.jpg",
+      "products": [
+        {
+          "id": "af74ad4e-9b64-4f9a-87e3-13828615a499",
+          "name": "بينجيريد 0.5 مجم 30 كبسولة (Bengiride 0.5 Mg 30 Cap)"
+        }
+      ],
+      "productId": "af74ad4e-9b64-4f9a-87e3-13828615a499",
+      "productName": "بينجيريد 0.5 مجم 30 كبسولة (Bengiride 0.5 Mg 30 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/040__H2ifdpUBb.jpg",
+      "products": [
+        {
+          "id": "d800f2be-e8ed-46d8-bff0-019d6bf5a092",
+          "name": "رهيوكسيكام 4 مجم 20 قرص (Rheuxicam 4 Mg 20 Tab)"
+        }
+      ],
+      "productId": "d800f2be-e8ed-46d8-bff0-019d6bf5a092",
+      "productName": "رهيوكسيكام 4 مجم 20 قرص (Rheuxicam 4 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/044_S-xDvkaY0.jpg",
+      "products": [
+        {
+          "id": "506c117d-d74a-458e-940c-017be4729fb0",
+          "name": "بلاكينيل 200 مجم 60 قرص (Plaquenil 200 Mg 60 Tab)"
+        }
+      ],
+      "productId": "506c117d-d74a-458e-940c-017be4729fb0",
+      "productName": "بلاكينيل 200 مجم 60 قرص (Plaquenil 200 Mg 60 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/045_GllGDe0KF.jpg",
+      "products": [
+        {
+          "id": "a36310e1-62de-46f1-b011-3c987540decd",
+          "name": "دونيفوكسات 80 مجم 30 قرص (Donifoxate 80 MG 30 F.C. Tablets)"
+        }
+      ],
+      "productId": "a36310e1-62de-46f1-b011-3c987540decd",
+      "productName": "دونيفوكسات 80 مجم 30 قرص (Donifoxate 80 MG 30 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/052_vWHHLOxSM.jpg",
+      "products": [
+        {
+          "id": "deafb07b-0fdd-40cb-9bc2-42e049bc7980",
+          "name": "سيستان جل للعين نقط 10 مل (Systane Eye Gel Drops 10 ML)"
+        }
+      ],
+      "productId": "deafb07b-0fdd-40cb-9bc2-42e049bc7980",
+      "productName": "سيستان جل للعين نقط 10 مل (Systane Eye Gel Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/058_bk63lclTo.jpg",
+      "products": [
+        {
+          "id": "f18206a8-0bbd-40eb-91c1-988844c0ccdb",
+          "name": "اولوباتانول 1مجم/مل نقط للعين 5 مل (Olopatanol 0.1% Eye Drops 5 ML)"
+        }
+      ],
+      "productId": "f18206a8-0bbd-40eb-91c1-988844c0ccdb",
+      "productName": "اولوباتانول 1مجم/مل نقط للعين 5 مل (Olopatanol 0.1% Eye Drops 5 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/071_NKa_DZ7KJ.jpg",
+      "products": [
+        {
+          "id": "d47b545a-94c5-40b1-9d85-8d0bd638f9c5",
+          "name": "الوندا 0.5مجم 2 قرص (Elonda 0.5mg 2 Tab)"
+        }
+      ],
+      "productId": "d47b545a-94c5-40b1-9d85-8d0bd638f9c5",
+      "productName": "الوندا 0.5مجم 2 قرص (Elonda 0.5mg 2 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/071__Ri4om8Gw.jpg",
+      "products": [
+        {
+          "id": "b753b222-cca6-41e2-a2ec-754ebfa2db04",
+          "name": "كالسيترون 30 كبسولة كالسيوم ومعادن مخلبية وفيتامينات (Calcitron)"
+        }
+      ],
+      "productId": "b753b222-cca6-41e2-a2ec-754ebfa2db04",
+      "productName": "كالسيترون 30 كبسولة كالسيوم ومعادن مخلبية وفيتامينات (Calcitron)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/072_sMaK3Mx7v.jpg",
+      "products": [
+        {
+          "id": "218b1542-8ae6-45aa-9033-59225e102fb6",
+          "name": "رهيوكسيكام 8 مجم 20 قرص (Rheuxicam 8 Mg 20 Tab)"
+        }
+      ],
+      "productId": "218b1542-8ae6-45aa-9033-59225e102fb6",
+      "productName": "رهيوكسيكام 8 مجم 20 قرص (Rheuxicam 8 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/072_wA4D0mgQU.jpg",
+      "products": [
+        {
+          "id": "7b0191bc-cf38-48ac-bb86-4c1585a1635d",
+          "name": "جلوكوفانسي 500 مجم / 5 مجم 30 قرص (Glucovance 500 Mg / 5 Mg 30 Tab)"
+        }
+      ],
+      "productId": "7b0191bc-cf38-48ac-bb86-4c1585a1635d",
+      "productName": "جلوكوفانسي 500 مجم / 5 مجم 30 قرص (Glucovance 500 Mg / 5 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/078_bGL0jmuco.jpg",
+      "products": [
+        {
+          "id": "32165cfe-cafe-45a6-a4b1-ad298a59a2d9",
+          "name": "تروليسيتي 1.5 مجم / 0.5 مل 4 بري-معبأ أقلام (Trulicity 1.5 Mg / 0.5 Ml 4 Pre-Filled Pens)"
+        }
+      ],
+      "productId": "32165cfe-cafe-45a6-a4b1-ad298a59a2d9",
+      "productName": "تروليسيتي 1.5 مجم / 0.5 مل 4 بري-معبأ أقلام (Trulicity 1.5 Mg / 0.5 Ml 4 Pre-Filled Pens)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/080_dlwTOel-A.jpg",
+      "products": [
+        {
+          "id": "340dbdf9-e96b-4bd6-a4e2-6d72a7a5b1f8",
+          "name": "جلوكوفانسي 1000 مجم / 5 مجم 30 قرص (Glucovance 1000 Mg / 5 Mg 30 Tab)"
+        }
+      ],
+      "productId": "340dbdf9-e96b-4bd6-a4e2-6d72a7a5b1f8",
+      "productName": "جلوكوفانسي 1000 مجم / 5 مجم 30 قرص (Glucovance 1000 Mg / 5 Mg 30 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/081_SxpuZfOtO.jpg",
+      "products": [
+        {
+          "id": "8b27be15-4a79-47c0-8a9d-34fbfe1387ca",
+          "name": "لوتوفولون 2 أمبول 1 مل (Lutofolone 2 Amp 1 Ml)"
+        }
+      ],
+      "productId": "8b27be15-4a79-47c0-8a9d-34fbfe1387ca",
+      "productName": "لوتوفولون 2 أمبول 1 مل (Lutofolone 2 Amp 1 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/086_sBtUzh645.jpg",
+      "products": [
+        {
+          "id": "9c358269-532c-4171-8bd9-78bdf3b4dc80",
+          "name": "أورجينافيكت 5 مجم 20 قرص (Urginafect 5 Mg 20 Tab)"
+        }
+      ],
+      "productId": "9c358269-532c-4171-8bd9-78bdf3b4dc80",
+      "productName": "أورجينافيكت 5 مجم 20 قرص (Urginafect 5 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/087_ONZVgRdFIj.jpg",
+      "products": [
+        {
+          "id": "ac08002f-755b-4c87-8282-6fe63db536f5",
+          "name": "ماكروفوران 50 مجم 30 كبسولة (Macrofuran 50 Mg 30 Cap)"
+        }
+      ],
+      "productId": "ac08002f-755b-4c87-8282-6fe63db536f5",
+      "productName": "ماكروفوران 50 مجم 30 كبسولة (Macrofuran 50 Mg 30 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/089_kWQJmxFPX.jpg",
+      "products": [
+        {
+          "id": "5d7214b5-1452-4d50-a680-6c6dcba87ba3",
+          "name": "ستاتيوريك 80مجم 30 قرص (Staturic 80 MG 30 F.C. TABS)"
+        }
+      ],
+      "productId": "5d7214b5-1452-4d50-a680-6c6dcba87ba3",
+      "productName": "ستاتيوريك 80مجم 30 قرص (Staturic 80 MG 30 F.C. TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/090_tINNiAbxv.jpg",
+      "products": [
+        {
+          "id": "0313da6f-9b4f-4fa9-bf98-2b4143bc8745",
+          "name": "ستاتيوريك 40مجم 30 قرص (Staturic 40mg 30 F.C. TABS)"
+        }
+      ],
+      "productId": "0313da6f-9b4f-4fa9-bf98-2b4143bc8745",
+      "productName": "ستاتيوريك 40مجم 30 قرص (Staturic 40mg 30 F.C. TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/092_pQlnlswVpK.jpg",
+      "products": [
+        {
+          "id": "e79de6d0-a7e1-4d9b-8670-5de169ce3d66",
+          "name": "فيميكور 30 كبسولة (Femicur 30 Cap)"
+        }
+      ],
+      "productId": "e79de6d0-a7e1-4d9b-8670-5de169ce3d66",
+      "productName": "فيميكور 30 كبسولة (Femicur 30 Cap)",
+      "watermark": "Pharmapedia.pw"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/096_GcgOdBdtY.jpg",
+      "products": [
+        {
+          "id": "442450fd-6503-4a3a-b031-545c8a5cc225",
+          "name": "أوفامين ريتارد 100 مجم 20 كبسولة (Uvamin Retard 100 Mg 20 Cap)"
+        }
+      ],
+      "productId": "442450fd-6503-4a3a-b031-545c8a5cc225",
+      "productName": "أوفامين ريتارد 100 مجم 20 كبسولة (Uvamin Retard 100 Mg 20 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/096_SCLOxzGMG.jpg",
+      "products": [
+        {
+          "id": "9734deb6-2885-4052-a98c-e6a214f084ec",
+          "name": "دونيفوكسيت 40مجم 30 قرص (Donifoxate 40 MG 30 F.C. Tablets)"
+        }
+      ],
+      "productId": "9734deb6-2885-4052-a98c-e6a214f084ec",
+      "productName": "دونيفوكسيت 40مجم 30 قرص (Donifoxate 40 MG 30 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/097_MXNKpcy6k.jpg",
+      "products": [
+        {
+          "id": "0e29da52-febd-4506-9701-0024f97e60a1",
+          "name": "فلوباديكس 4 مجم 20 كبسولة (Flopadex 4 Mg 20 Cap)"
+        }
+      ],
+      "productId": "0e29da52-febd-4506-9701-0024f97e60a1",
+      "productName": "فلوباديكس 4 مجم 20 كبسولة (Flopadex 4 Mg 20 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/097_fXEtMEinM.jpg",
+      "products": [
+        {
+          "id": "9934081a-f224-44be-8f1c-23c789971c84",
+          "name": "دايسيتيل 100مجم 20 قرص (Dicetel 100mg 20 F.C. TABS)"
+        }
+      ],
+      "productId": "9934081a-f224-44be-8f1c-23c789971c84",
+      "productName": "دايسيتيل 100مجم 20 قرص (Dicetel 100mg 20 F.C. TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/108_kHC2NO8nT.jpg",
+      "products": [
+        {
+          "id": "305062fb-adf8-4940-b742-3d9f18aa8465",
+          "name": "ميوفين 30 كبسولة (Myofen 30 Caps)"
+        }
+      ],
+      "productId": "305062fb-adf8-4940-b742-3d9f18aa8465",
+      "productName": "ميوفين 30 كبسولة (Myofen 30 Caps)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/114_I_b_np9aR.jpg",
+      "products": [
+        {
+          "id": "3d2b573c-1d18-43eb-9335-54d445c294ac",
+          "name": "فيبيوريك 120 مجم 10 قرص (Feburic 120 MG 10 F.C. Tablets)"
+        }
+      ],
+      "productId": "3d2b573c-1d18-43eb-9335-54d445c294ac",
+      "productName": "فيبيوريك 120 مجم 10 قرص (Feburic 120 MG 10 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/115_3AS9oc41H.png",
+      "products": [
+        {
+          "id": "c9b972c4-b109-4962-8acc-3ffcc52703db",
+          "name": "نيوزوليد 250 مجم 6 قرص (Neozolid 250 MG 6 TABS)"
+        }
+      ],
+      "productId": "c9b972c4-b109-4962-8acc-3ffcc52703db",
+      "productName": "نيوزوليد 250 مجم 6 قرص (Neozolid 250 MG 6 TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/115_Zou6sl2Tq.jpg",
+      "products": [
+        {
+          "id": "6a44aa45-3954-44a9-913c-eb41812c5300",
+          "name": "فيبيوريك 80مجم 30 قرص (Feburic 80mg 30 F.C. Tablets)"
+        }
+      ],
+      "productId": "6a44aa45-3954-44a9-913c-eb41812c5300",
+      "productName": "فيبيوريك 80مجم 30 قرص (Feburic 80mg 30 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/129_K-m2KFbRE.jpg",
+      "products": [
+        {
+          "id": "af0166ac-8635-45d9-b196-2a2a6ea07478",
+          "name": "دورافوس 1 أمبول 2 مل (Durafos 1 Amp 2 Ml)"
+        }
+      ],
+      "productId": "af0166ac-8635-45d9-b196-2a2a6ea07478",
+      "productName": "دورافوس 1 أمبول 2 مل (Durafos 1 Amp 2 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/133_YwLMsMv23.jpg",
+      "products": [
+        {
+          "id": "399e6481-3a1d-4653-b940-44a024514168",
+          "name": "ستيرونات 5 مجم 20 قرص (Steronate 5 Mg 20 Tab)"
+        }
+      ],
+      "productId": "399e6481-3a1d-4653-b940-44a024514168",
+      "productName": "ستيرونات 5 مجم 20 قرص (Steronate 5 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/135_M3anjadRD.jpg",
+      "products": [
+        {
+          "id": "036d3a3c-4ac3-4553-a6c4-5729bc3a9ede",
+          "name": "تيكنوفولا 50 مجم 20 قرص (Tecnovula 50 Mg 20 Tab)"
+        }
+      ],
+      "productId": "036d3a3c-4ac3-4553-a6c4-5729bc3a9ede",
+      "productName": "تيكنوفولا 50 مجم 20 قرص (Tecnovula 50 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/151_p2VgzHkPs.jpg",
+      "products": [
+        {
+          "id": "72dd6a73-0038-4f1b-b1e0-811f29024843",
+          "name": "اناستروزول سينثون 1 مجم 28 قرص (Anastrozol Synthon 1 MG 28 F.C. Tab)"
+        }
+      ],
+      "productId": "72dd6a73-0038-4f1b-b1e0-811f29024843",
+      "productName": "اناستروزول سينثون 1 مجم 28 قرص (Anastrozol Synthon 1 MG 28 F.C. Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/152_hhgBZM-sf.jpg",
+      "products": [
+        {
+          "id": "6cee2430-a2d2-43ce-8e39-e63ddff565cd",
+          "name": "اناستروزول ساندوز 1مجم 30 قرص (Anastrozol Sandoz 1 MG 30 F.C. Tab)"
+        }
+      ],
+      "productId": "6cee2430-a2d2-43ce-8e39-e63ddff565cd",
+      "productName": "اناستروزول ساندوز 1مجم 30 قرص (Anastrozol Sandoz 1 MG 30 F.C. Tab)",
+      "watermark": "SEIF PHARMACIES"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/172_xvbOD9pqA.jpg",
+      "products": [
+        {
+          "id": "628c28d5-0e81-4ca8-a20f-a8ad51a13244",
+          "name": "ريفولاد 25 مجم 14 قرص (Revolade 25 Mg 14 Tab)"
+        }
+      ],
+      "productId": "628c28d5-0e81-4ca8-a20f-a8ad51a13244",
+      "productName": "ريفولاد 25 مجم 14 قرص (Revolade 25 Mg 14 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/177_5DOb8Ull2.jpg",
+      "products": [
+        {
+          "id": "9f0bc1e4-6839-4c35-b9a9-3c678354bac3",
+          "name": "سيرتيكان 0.25 مجم 60 قرص (Certican 0.25 Mg 60 Tab)"
+        }
+      ],
+      "productId": "9f0bc1e4-6839-4c35-b9a9-3c678354bac3",
+      "productName": "سيرتيكان 0.25 مجم 60 قرص (Certican 0.25 Mg 60 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/184_rdsXko-KZ.jpg",
+      "products": [
+        {
+          "id": "69c0ebf6-ea8b-4b4f-998a-989c6258d85f",
+          "name": "ليفوهيستام 5 مجم / 10 مل شراب 120 مل (Levohistam 5mg/10 ML Syrup 120ml)"
+        }
+      ],
+      "productId": "69c0ebf6-ea8b-4b4f-998a-989c6258d85f",
+      "productName": "ليفوهيستام 5 مجم / 10 مل شراب 120 مل (Levohistam 5mg/10 ML Syrup 120ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/185_vKwITh4xf.jpg",
+      "products": [
+        {
+          "id": "286211ed-4ce1-44f4-8e66-86749c5e379b",
+          "name": "ليرجيكير 5 مجم 30 قرص للحساسية (Lergicare 5 MG 30 F.C. TABS)"
+        }
+      ],
+      "productId": "286211ed-4ce1-44f4-8e66-86749c5e379b",
+      "productName": "ليرجيكير 5 مجم 30 قرص للحساسية (Lergicare 5 MG 30 F.C. TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/189_KoeJwTgdE.jpg",
+      "products": [
+        {
+          "id": "07783958-340e-472f-ac5a-acc48f17c842",
+          "name": "انالليرج 4 مجم 60 قرص (Anallerge 4 MG 60 Tab)"
+        }
+      ],
+      "productId": "07783958-340e-472f-ac5a-acc48f17c842",
+      "productName": "انالليرج 4 مجم 60 قرص (Anallerge 4 MG 60 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/204_NvGxU_b8-s.jpg",
+      "products": [
+        {
+          "id": "944dd6c5-b902-4483-9eed-d9db7673e432",
+          "name": "ليرجيكير شراب 2.5مجم/5مل شراب 120 مل (Lergicare 2.5mg/5ml Syrup 120 ML)"
+        }
+      ],
+      "productId": "944dd6c5-b902-4483-9eed-d9db7673e432",
+      "productName": "ليرجيكير شراب 2.5مجم/5مل شراب 120 مل (Lergicare 2.5mg/5ml Syrup 120 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/211_Ttp3CeJrJR.jpg",
+      "products": [
+        {
+          "id": "3d636fff-95af-44b6-937c-cef5de95d02c",
+          "name": "سيناريزين 25 مجم 20 قرص (Cinnarizine 25mg 20 Tab)"
+        }
+      ],
+      "productId": "3d636fff-95af-44b6-937c-cef5de95d02c",
+      "productName": "سيناريزين 25 مجم 20 قرص (Cinnarizine 25mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/212_vh7bc68nT.jpg",
+      "products": [
+        {
+          "id": "c34bc0de-fdae-48d4-bb3e-c99044271394",
+          "name": "سيناريزين 75 مجم 20 قرص (Cinnarizine 75mg 20 Caps)"
+        }
+      ],
+      "productId": "c34bc0de-fdae-48d4-bb3e-c99044271394",
+      "productName": "سيناريزين 75 مجم 20 قرص (Cinnarizine 75mg 20 Caps)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/213_ZML8ZHKSR.jpg",
+      "products": [
+        {
+          "id": "09f5084c-422e-4d5c-8859-efa3322a6d0e",
+          "name": "سيتراك 10مجم 20 اقراص (Cetrak 10mg 20 Tab)"
+        }
+      ],
+      "productId": "09f5084c-422e-4d5c-8859-efa3322a6d0e",
+      "productName": "سيتراك 10مجم 20 اقراص (Cetrak 10mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/218_ngqf4QdmN.jpg",
+      "products": [
+        {
+          "id": "17d7ae82-b9c7-4682-ba43-7160d3c5be40",
+          "name": "الليرجيل 2مجم/5مل شراب 120 مل (Allergyl 2mg/5ml Syrup 120ml)"
+        }
+      ],
+      "productId": "17d7ae82-b9c7-4682-ba43-7160d3c5be40",
+      "productName": "الليرجيل 2مجم/5مل شراب 120 مل (Allergyl 2mg/5ml Syrup 120ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/222_JQ4LABX4X6.jpg",
+      "products": [
+        {
+          "id": "526dac0f-1643-49a0-8a9d-a2e5930ff6fc",
+          "name": "اليرفين 180مجم 20 قرص (Allerfen 180 MG 20 F.C. TABS)"
+        }
+      ],
+      "productId": "526dac0f-1643-49a0-8a9d-a2e5930ff6fc",
+      "productName": "اليرفين 180مجم 20 قرص (Allerfen 180 MG 20 F.C. TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/232_G2iXf35IM.jpg",
+      "products": [
+        {
+          "id": "de70b97f-7051-45f9-9597-5c1a23c19910",
+          "name": "إيفيميو قطرة عين 10 مل (Efemyo Eye Drops 10 Ml)"
+        }
+      ],
+      "productId": "de70b97f-7051-45f9-9597-5c1a23c19910",
+      "productName": "إيفيميو قطرة عين 10 مل (Efemyo Eye Drops 10 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/236_x2873I5Cg.jpg",
+      "products": [
+        {
+          "id": "081b0b97-f84f-46e3-8346-64b58b978a39",
+          "name": "أوكوسيليرجي 0.05% قطرة عين 5 مل (Ocuseellerge 0.05% Eye Drops 5 Ml)"
+        }
+      ],
+      "productId": "081b0b97-f84f-46e3-8346-64b58b978a39",
+      "productName": "أوكوسيليرجي 0.05% قطرة عين 5 مل (Ocuseellerge 0.05% Eye Drops 5 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/239_DtGYSpV8A.jpg",
+      "products": [
+        {
+          "id": "5d4f4c55-e1b9-47d1-a0be-d3650961da75",
+          "name": "زيلويال قطرة عين 10 مل (Xiloial Eye Drops 10 ML)"
+        }
+      ],
+      "productId": "5d4f4c55-e1b9-47d1-a0be-d3650961da75",
+      "productName": "زيلويال قطرة عين 10 مل (Xiloial Eye Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/254_y8hFCOK6d.jpg",
+      "products": [
+        {
+          "id": "9f78fa44-de41-4172-9251-d3c11ee69ad3",
+          "name": "بلينك انتنسيف تيرز قطرة عين 10 مل (Blink Intensive Tears Eye Drops 10 ML)"
+        }
+      ],
+      "productId": "9f78fa44-de41-4172-9251-d3c11ee69ad3",
+      "productName": "بلينك انتنسيف تيرز قطرة عين 10 مل (Blink Intensive Tears Eye Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/260_HKiiflCLy.jpg",
+      "products": [
+        {
+          "id": "1dd4790a-9e1e-4509-a11a-3a7283b0dacf",
+          "name": "تيرز جارد قطرة عين 15 مل (Tears Guard 0.3% Eye Drops 15 ML)"
+        }
+      ],
+      "productId": "1dd4790a-9e1e-4509-a11a-3a7283b0dacf",
+      "productName": "تيرز جارد قطرة عين 15 مل (Tears Guard 0.3% Eye Drops 15 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/284_WwdZKtse0.jpg",
+      "products": [
+        {
+          "id": "502d221c-3bcc-40f6-b869-a66a5fb8dcca",
+          "name": "كيسكالي 200 مجم 21 قرص (Kisqali 200 Mg 21 Tab)"
+        }
+      ],
+      "productId": "502d221c-3bcc-40f6-b869-a66a5fb8dcca",
+      "productName": "كيسكالي 200 مجم 21 قرص (Kisqali 200 Mg 21 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/289__dtQ145ov.jpg",
+      "products": [
+        {
+          "id": "0ddba986-0748-4966-b062-f7ac8c6195cf",
+          "name": "كستاندي 40 مجم 112 كبسولة (Xtandi 40 Mg 112 Cap)"
+        }
+      ],
+      "productId": "0ddba986-0748-4966-b062-f7ac8c6195cf",
+      "productName": "كستاندي 40 مجم 112 كبسولة (Xtandi 40 Mg 112 Cap)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/290_AsgKgkUMg.jpg",
+      "products": [
+        {
+          "id": "4d229e00-73d7-4af6-8c0b-42ffe2fb5ba9",
+          "name": "نيكسافار سورافينيب 200 مجم 60 قرص (Nexavar 200 mg)"
+        }
+      ],
+      "productId": "4d229e00-73d7-4af6-8c0b-42ffe2fb5ba9",
+      "productName": "نيكسافار سورافينيب 200 مجم 60 قرص (Nexavar 200 mg)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/49_HYUvq3sGe.jpg",
+      "products": [
+        {
+          "id": "246a7355-5ff7-481a-9199-9809f7b390c7",
+          "name": "زيفو رابيد 8مجم 20 قرص (Xefo Rapid 8 MG 20 F.c.tabs)"
+        }
+      ],
+      "productId": "246a7355-5ff7-481a-9199-9809f7b390c7",
+      "productName": "زيفو رابيد 8مجم 20 قرص (Xefo Rapid 8 MG 20 F.c.tabs)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/52_OAuHHDjHr.jpg",
+      "products": [
+        {
+          "id": "1563ff4d-4dbb-49d7-bc35-341402ffa530",
+          "name": "يو ريتشي بانثينول كريم 50 جم (U-richi Panthenol Cream 50 GM)"
+        }
+      ],
+      "productId": "1563ff4d-4dbb-49d7-bc35-341402ffa530",
+      "productName": "يو ريتشي بانثينول كريم 50 جم (U-richi Panthenol Cream 50 GM)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/53_xMywEbXf7.jpeg",
+      "products": [
+        {
+          "id": "199fd8e6-5017-44bc-aa7f-bd7cdf1633a6",
+          "name": "انفكتوكيور 250مجم5مل معلق 60 مل (Infectocure 250mg/5ml Susp. 60 ML)"
+        }
+      ],
+      "productId": "199fd8e6-5017-44bc-aa7f-bd7cdf1633a6",
+      "productName": "انفكتوكيور 250مجم5مل معلق 60 مل (Infectocure 250mg/5ml Susp. 60 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/54_QGZ8HabO1.jpg",
+      "products": [
+        {
+          "id": "d669d3f7-9900-4d6e-92c0-e0de2a8de3c6",
+          "name": "هيدروفيوسيديك كريم 20 جم (Hydrofusidic Cream 20 GM)"
+        }
+      ],
+      "productId": "d669d3f7-9900-4d6e-92c0-e0de2a8de3c6",
+      "productName": "هيدروفيوسيديك كريم 20 جم (Hydrofusidic Cream 20 GM)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/59_Gi0oo3rry.jpeg",
+      "products": [
+        {
+          "id": "fa21461d-6dbf-4310-95ca-3f70fe824bd4",
+          "name": "ارتيكافول 75مجم/3مل 3 امبولات (Articavol 75mg/3ml 3 Amp)"
+        }
+      ],
+      "productId": "fa21461d-6dbf-4310-95ca-3f70fe824bd4",
+      "productName": "ارتيكافول 75مجم/3مل 3 امبولات (Articavol 75mg/3ml 3 Amp)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/e53f9e30_8ODMjRCsv.jpg",
+      "products": [
+        {
+          "id": "e53f9e30-0574-436c-b7f7-5011331f22ed",
+          "name": "اتروكلاك 90 مجم 30 قرص (Etroclak 90 MG 30 Tablets)"
+        }
+      ],
+      "productId": "e53f9e30-0574-436c-b7f7-5011331f22ed",
+      "productName": "اتروكلاك 90 مجم 30 قرص (Etroclak 90 MG 30 Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/ea069241_Nbs2Xbsqi.jpg",
+      "products": [
+        {
+          "id": "ea069241-3bb2-4079-8107-99d187fe725c",
+          "name": "أريبيبراكار 20 مجم 20 قرص (Aripipracare 20 Mg 20 Tab)"
+        }
+      ],
+      "productId": "ea069241-3bb2-4079-8107-99d187fe725c",
+      "productName": "أريبيبراكار 20 مجم 20 قرص (Aripipracare 20 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    }
+  ]
+}
