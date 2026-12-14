@@ -1,6 +1,6 @@
 {
   "note": "Product photos removed from the storefront because they show another site's watermark. Each entry keeps the exact ImageKit URL and the products that used it, so the photo can be restored by deleting its URL from src/data/watermarkedImages.js.",
-  "count": 94,
+  "count": 114,
   "images": [
     {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0001_GNR-MtuEu.jpg",
@@ -120,6 +120,18 @@
       ],
       "productId": "ed0b2aa1-3df2-4f47-8eee-6034efe8e5e4",
       "productName": "اوركازيد قطرة للعين 10 مل (Orchazid 0.025% Eye Dps. 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/0050_w9k3qvtmj.jpg",
+      "products": [
+        {
+          "id": "b7bd88fd-1f9c-4000-b47e-2d965cbf253e",
+          "name": "ليتروزول 2.5مجم 30 قرص (Letrozol 2.5 MG 30 F.c.tabs)"
+        }
+      ],
+      "productId": "b7bd88fd-1f9c-4000-b47e-2d965cbf253e",
+      "productName": "ليتروزول 2.5مجم 30 قرص (Letrozol 2.5 MG 30 F.c.tabs)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -567,6 +579,18 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/076_0hurMoRif.jpg",
+      "products": [
+        {
+          "id": "687ae51b-291f-469d-8dbb-2bd6f9fd74b4",
+          "name": "ريميجولين 0.5 مجم 2 قرص (Remigoline 0.5mg 2 Tab)"
+        }
+      ],
+      "productId": "687ae51b-291f-469d-8dbb-2bd6f9fd74b4",
+      "productName": "ريميجولين 0.5 مجم 2 قرص (Remigoline 0.5mg 2 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/078_bGL0jmuco.jpg",
       "products": [
         {
@@ -711,6 +735,30 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/105_Q898oTf0H.jpg",
+      "products": [
+        {
+          "id": "42c8da91-eb92-4b36-b48f-d99e6b78ddf6",
+          "name": "زانثيستوب 80 مجم 30 قرص (Xanthistop 80 MG 30 Tablets)"
+        }
+      ],
+      "productId": "42c8da91-eb92-4b36-b48f-d99e6b78ddf6",
+      "productName": "زانثيستوب 80 مجم 30 قرص (Xanthistop 80 MG 30 Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/106_N0Wj2AOYZw.jpg",
+      "products": [
+        {
+          "id": "6bd8cc24-dac0-422a-9cf3-6f327e980392",
+          "name": "زانثيستوب 120 مجم 30 قرص (Xanthistop 120 MG 30 Tablets)"
+        }
+      ],
+      "productId": "6bd8cc24-dac0-422a-9cf3-6f327e980392",
+      "productName": "زانثيستوب 120 مجم 30 قرص (Xanthistop 120 MG 30 Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/108_kHC2NO8nT.jpg",
       "products": [
         {
@@ -756,6 +804,18 @@
       ],
       "productId": "6a44aa45-3954-44a9-913c-eb41812c5300",
       "productName": "فيبيوريك 80مجم 30 قرص (Feburic 80mg 30 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/117_WjFtJD1_x.jpg",
+      "products": [
+        {
+          "id": "d7e0aa53-be91-41ae-af66-f34ff5089583",
+          "name": "اندوريستات 80 مجم 20 قرص مغلف (Andouristat 80 MG 20 F.C. Tablets)"
+        }
+      ],
+      "productId": "d7e0aa53-be91-41ae-af66-f34ff5089583",
+      "productName": "اندوريستات 80 مجم 20 قرص مغلف (Andouristat 80 MG 20 F.C. Tablets)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -819,6 +879,30 @@
       "watermark": "SEIF PHARMACIES"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/166_EoepMYQEU.jpg",
+      "products": [
+        {
+          "id": "a2fc845b-1f47-4ad4-85cf-9206deb33b72",
+          "name": "كبرجامون 2 قرص (Cabergamoun 0.5 MG 2 TABS)"
+        }
+      ],
+      "productId": "a2fc845b-1f47-4ad4-85cf-9206deb33b72",
+      "productName": "كبرجامون 2 قرص (Cabergamoun 0.5 MG 2 TABS)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/167_33ahlLySM.jpg",
+      "products": [
+        {
+          "id": "ec4eebba-f2b1-4e83-b46b-9b9eb1ee6e6e",
+          "name": "بونبروف 150مجم 3 اقراص (Bonprove 150 MG 3 F.C. Tablets)"
+        }
+      ],
+      "productId": "ec4eebba-f2b1-4e83-b46b-9b9eb1ee6e6e",
+      "productName": "بونبروف 150مجم 3 اقراص (Bonprove 150 MG 3 F.C. Tablets)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/172_xvbOD9pqA.jpg",
       "products": [
         {
@@ -876,6 +960,18 @@
       ],
       "productId": "07783958-340e-472f-ac5a-acc48f17c842",
       "productName": "انالليرج 4 مجم 60 قرص (Anallerge 4 MG 60 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/203_xnEjG5i91.jpg",
+      "products": [
+        {
+          "id": "9a65388a-c007-4be0-a9cc-fbe7256ae0b6",
+          "name": "ليفست 2.5مجم/5مل شراب 120 مل (Levcet 2.5mg/5ml Syrup 120 ML)"
+        }
+      ],
+      "productId": "9a65388a-c007-4be0-a9cc-fbe7256ae0b6",
+      "productName": "ليفست 2.5مجم/5مل شراب 120 مل (Levcet 2.5mg/5ml Syrup 120 ML)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -951,6 +1047,18 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/228_V5XlxMTyG.jpg",
+      "products": [
+        {
+          "id": "a9986d08-96bf-4dc0-837b-e37cc68eed34",
+          "name": "أوبتيست 0.5 مجم / مل قطرة عين 5 مل (Optest 0.5 Mg / Ml Eye Drops 5 Ml)"
+        }
+      ],
+      "productId": "a9986d08-96bf-4dc0-837b-e37cc68eed34",
+      "productName": "أوبتيست 0.5 مجم / مل قطرة عين 5 مل (Optest 0.5 Mg / Ml Eye Drops 5 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/232_G2iXf35IM.jpg",
       "products": [
         {
@@ -960,6 +1068,18 @@
       ],
       "productId": "de70b97f-7051-45f9-9597-5c1a23c19910",
       "productName": "إيفيميو قطرة عين 10 مل (Efemyo Eye Drops 10 Ml)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/234_2gFjIJhTnj.jpg",
+      "products": [
+        {
+          "id": "4a62cae3-2ada-44b4-b1f0-3ce48f59f937",
+          "name": "جانفير 0.15% 10 جم جل للعين (Ganvir 0.15% 10 Gm Eye Gel)"
+        }
+      ],
+      "productId": "4a62cae3-2ada-44b4-b1f0-3ce48f59f937",
+      "productName": "جانفير 0.15% 10 جم جل للعين (Ganvir 0.15% 10 Gm Eye Gel)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -975,6 +1095,18 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/238_H4qBC30J5.jpg",
+      "products": [
+        {
+          "id": "d66cf3a6-e6cb-44e4-8e0c-dbc3a9335f59",
+          "name": "لاكريكارمين 0.5 % قطرة للعين 10 مل (Lacricarmin 0.5% Eye Drops 10 ML)"
+        }
+      ],
+      "productId": "d66cf3a6-e6cb-44e4-8e0c-dbc3a9335f59",
+      "productName": "لاكريكارمين 0.5 % قطرة للعين 10 مل (Lacricarmin 0.5% Eye Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/239_DtGYSpV8A.jpg",
       "products": [
         {
@@ -984,6 +1116,42 @@
       ],
       "productId": "5d4f4c55-e1b9-47d1-a0be-d3650961da75",
       "productName": "زيلويال قطرة عين 10 مل (Xiloial Eye Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/244_nWwJCVx71.jpg",
+      "products": [
+        {
+          "id": "a3e4b6a3-3944-44fb-b0c0-ebd81ec2afe2",
+          "name": "سولوفريش قطرة عين 0.2% عبوة 10 مل (Solofresh 0.2% Eye Drops 10 ML)"
+        }
+      ],
+      "productId": "a3e4b6a3-3944-44fb-b0c0-ebd81ec2afe2",
+      "productName": "سولوفريش قطرة عين 0.2% عبوة 10 مل (Solofresh 0.2% Eye Drops 10 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/250_XtmTMsQ52.jpg",
+      "products": [
+        {
+          "id": "b4397f45-46d3-447a-b79a-bf9003324e54",
+          "name": "كور وايت اي كونتور سيرم 30 مل (Core White Eye Contour Serum 30 ML)"
+        }
+      ],
+      "productId": "b4397f45-46d3-447a-b79a-bf9003324e54",
+      "productName": "كور وايت اي كونتور سيرم 30 مل (Core White Eye Contour Serum 30 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/252_hI2iKckGI.jpg",
+      "products": [
+        {
+          "id": "052d5570-8449-4fbf-b1c0-f4aa35e0c5be",
+          "name": "كونجيكلير فورت 0.2% قطرة عين 5 مل (Conjyclear Forte 0.2% Eye Drops 5 ML)"
+        }
+      ],
+      "productId": "052d5570-8449-4fbf-b1c0-f4aa35e0c5be",
+      "productName": "كونجيكلير فورت 0.2% قطرة عين 5 مل (Conjyclear Forte 0.2% Eye Drops 5 ML)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -999,6 +1167,30 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/256_qa7vJaeLd.jpg",
+      "products": [
+        {
+          "id": "cc4534f9-e353-4048-a861-eb6152e69764",
+          "name": "الفانوفا 0.15% محلول معقم للعين 5 مل (Alphanova 0.15% Ophth. Sol. 5 ML)"
+        }
+      ],
+      "productId": "cc4534f9-e353-4048-a861-eb6152e69764",
+      "productName": "الفانوفا 0.15% محلول معقم للعين 5 مل (Alphanova 0.15% Ophth. Sol. 5 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/257_yx1YFfuvM.jpg",
+      "products": [
+        {
+          "id": "2552dac4-8ca1-4219-b8ae-344ee5ffbe90",
+          "name": "الفانوفا بلس نقط للعين 5 مل (Alphanova Plus Eye Drops 5 ML)"
+        }
+      ],
+      "productId": "2552dac4-8ca1-4219-b8ae-344ee5ffbe90",
+      "productName": "الفانوفا بلس نقط للعين 5 مل (Alphanova Plus Eye Drops 5 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/260_HKiiflCLy.jpg",
       "products": [
         {
@@ -1008,6 +1200,18 @@
       ],
       "productId": "1dd4790a-9e1e-4509-a11a-3a7283b0dacf",
       "productName": "تيرز جارد قطرة عين 15 مل (Tears Guard 0.3% Eye Drops 15 ML)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/277_nPdvxlkx7.jpg",
+      "products": [
+        {
+          "id": "1ff25f9d-e487-4a35-86ed-fbfbdccef925",
+          "name": "أونيتاكسيل 100 مجم / 16.67 مل 1 فيال (Unitaxel 100 Mg / 16.67 Ml 1 Vial)"
+        }
+      ],
+      "productId": "1ff25f9d-e487-4a35-86ed-fbfbdccef925",
+      "productName": "أونيتاكسيل 100 مجم / 16.67 مل 1 فيال (Unitaxel 100 Mg / 16.67 Ml 1 Vial)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -1044,6 +1248,18 @@
       ],
       "productId": "4d229e00-73d7-4af6-8c0b-42ffe2fb5ba9",
       "productName": "نيكسافار سورافينيب 200 مجم 60 قرص (Nexavar 200 mg)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/291_rNbPu--RD.jpg",
+      "products": [
+        {
+          "id": "d59fa3e7-a890-498a-aaa4-fd4b9335eddd",
+          "name": "فيرزينيو أبيماسيكليب 150 مجم 14 قرص (Verzenio 150 mg)"
+        }
+      ],
+      "productId": "d59fa3e7-a890-498a-aaa4-fd4b9335eddd",
+      "productName": "فيرزينيو أبيماسيكليب 150 مجم 14 قرص (Verzenio 150 mg)",
       "watermark": "other pharmacy site watermark"
     },
     {
@@ -1107,6 +1323,18 @@
       "watermark": "other pharmacy site watermark"
     },
     {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/70_HFDmGIsxb.webp",
+      "products": [
+        {
+          "id": "245b267b-fb3a-4c2c-bfd8-565a81cecb95",
+          "name": "ريسبوفان 120 مل شراب (Respovan 120 ML Syrup)"
+        }
+      ],
+      "productId": "245b267b-fb3a-4c2c-bfd8-565a81cecb95",
+      "productName": "ريسبوفان 120 مل شراب (Respovan 120 ML Syrup)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
       "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/e53f9e30_8ODMjRCsv.jpg",
       "products": [
         {
@@ -1128,6 +1356,18 @@
       ],
       "productId": "ea069241-3bb2-4079-8107-99d187fe725c",
       "productName": "أريبيبراكار 20 مجم 20 قرص (Aripipracare 20 Mg 20 Tab)",
+      "watermark": "other pharmacy site watermark"
+    },
+    {
+      "url": "https://ik.imagekit.io/meg0s3zhy/pharmacy/image_xre-d6aL6.jpg",
+      "products": [
+        {
+          "id": "2945a9c5-2388-46d6-83a0-0004de2e60e2",
+          "name": "فاين بيبي حفاضات مقاس 4 (كبير) 58 قطعة (Fine Baby Diapers Size 4)"
+        }
+      ],
+      "productId": "2945a9c5-2388-46d6-83a0-0004de2e60e2",
+      "productName": "فاين بيبي حفاضات مقاس 4 (كبير) 58 قطعة (Fine Baby Diapers Size 4)",
       "watermark": "other pharmacy site watermark"
     }
   ]
