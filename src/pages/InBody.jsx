@@ -8,6 +8,9 @@ import * as C from "../utils/inbody";
 import { API_BASE_URL } from "../services/api/products";
 
 const STORE_KEY = "pharmashia_inbody_v1";
+// تحت السن ده بيتعامل كطفل/مراهق: قياسات بس، من غير أي حساب سعرات أو خطة أو مكملات.
+const MINOR_AGE_LIMIT = 20;
+const isMinorAge = (age) => Number.isFinite(age) && age > 0 && age < MINOR_AGE_LIMIT;
 const fmt = (n, d = 0) => (Number.isFinite(n) ? Number(n).toFixed(d) : "-");
 const todayISO = () => new Date().toISOString().slice(0, 10);
 const arDate = (iso) => {
@@ -144,6 +147,45 @@ function ProductCard({ product }) {
   );
 }
 
+function MinorMeasurements({ report }) {
+  const rows = [
+    { label: "الوزن", value: `${fmt(report.weightKg, 1)} كجم` },
+    { label: "الطول", value: `${fmt(report.heightCm)} سم` },
+    { label: "نسبة الدهون", value: `${fmt(report.bodyFat, 1)}%` },
+    { label: "نسبة المية", value: `${fmt(report.water, 1)}%` },
+  ];
+  if (report.muscle) rows.push({ label: "الكتلة العضلية (من الجهاز)", value: `${fmt(report.muscle, 1)} كجم` });
+  if (report.visceral) rows.push({ label: "الدهون الحشوية (من الجهاز)", value: fmt(report.visceral) });
+  return (
+    <>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {rows.map((r) => (
+          <div key={r.label} className="rounded-2xl bg-neutral-50 p-3.5 ring-1 ring-neutral-200">
+            <p className="text-[11px] font-bold text-neutral-500">{r.label}</p>
+            <p className="mt-1 text-2xl font-black text-neutral-800">{r.value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+        <div className="flex items-start gap-2">
+          <AlertTriangle className="mt-0.5 shrink-0 text-amber-700" size={18} />
+          <p className="text-sm font-black leading-relaxed text-amber-900">
+            تقييم الأطفال والمراهقين لازم يكون مع طبيب أو أخصائي تغذية. الأرقام دي مش محسوبة.
+          </p>
+        </div>
+        <p className="mt-2 text-[12px] font-semibold leading-relaxed text-amber-900">
+          السن أقل من ٢٠ سنة، فاللي فوق ده القياسات اللي اتسجلت على الجهاز بس. معايير BMI ومعادلات
+          السعرات والماكروز والوزن المستهدف معمولة للبالغين ومش بتنفع في السن ده، وعلشان كده متحسبتش
+          خالص. توصيات الأكل والمكملات متوقفة لحد ما الطبيب أو أخصائي التغذية يراجع الحالة.
+        </p>
+        <p className="mt-2 text-[11px] font-semibold leading-relaxed text-amber-800">
+          خد القياسات دي للطبيب أو أخصائي التغذية، وهو اللي يحدد الخطة المناسبة.
+        </p>
+      </div>
+    </>
+  );
+}
+
 export default function InBody() {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
@@ -159,8 +201,11 @@ export default function InBody() {
   });
   const [selectedClient, setSelectedClient] = useState("");
   const [saved, setSaved] = useState("");
+  const [confirmWipe, setConfirmWipe] = useState(false);
+  const [wiped, setWiped] = useState(false);
   const printRef = useRef(null);
   const { products, loading: productsLoading } = useProducts();
+  const formMinor = isMinorAge(Number(form.age));
 
   const persist = (next) => {
     setClients(next);
@@ -209,32 +254,52 @@ export default function InBody() {
     const water = Number(form.water);
     const muscle = form.muscle === "" ? null : Number(form.muscle);
     const visceral = form.visceral === "" ? null : Number(form.visceral);
-    const factor = C.activityFactor(form.activity);
-    const bmi = C.bmiOf(weightKg, heightCm);
-    const bmr = C.bmrMifflin({ sex, age, heightCm, weightKg });
-    const tdee = C.tdeeOf(bmr, factor);
-    const kcal = C.targetCaloriesOf({ tdee, bmr, goal: form.goal, sex });
-    const macros = C.macrosOf({ weightKg, targetKcal: kcal, goal: form.goal });
-    const plan = C.buildWeekPlan({
-      targetKcal: kcal,
-      proteinG: macros.proteinG,
-      carbG: macros.carbG,
-      fatG: macros.fatG,
-    });
-    const next = {
+    const minor = isMinorAge(age);
+
+    const base = {
       name: form.name.trim(),
       date: todayISO(),
       sex, age, heightCm, weightKg, bodyFat, water, muscle, visceral,
-      activity: form.activity,
-      goal: form.goal,
-      bmi, bmr, tdee, kcal, macros, plan,
-      bmiCat: C.bmiCategory(bmi),
-      bfCat: C.bfCategory(sex, age, bodyFat),
-      visceralCat: C.visceralCategory(visceral),
-      waterTarget: C.waterTargetOf(weightKg, factor),
-      ideal: C.idealWeightRangeOf(heightCm),
-      target: C.targetWeightByBodyFat({ weightKg, bodyFat, sex, age }),
+      minor,
     };
+
+    // تحت ٢٠ سنة: قياسات بس. مفيش BMI بمعايير البالغين، ولا سعرات، ولا ماكروز، ولا وزن مستهدف،
+    // ولا خطة أكل، ولا توصيات مكملات — التقييم لازم يكون مع طبيب أو أخصائي تغذية.
+    const next = minor
+      ? {
+          ...base,
+          activity: null,
+          goal: null,
+          bmi: null, bmr: null, tdee: null, kcal: null, macros: null, plan: null,
+          bmiCat: null, bfCat: null, visceralCat: null,
+          waterTarget: null, ideal: null, target: null,
+        }
+      : (() => {
+          const factor = C.activityFactor(form.activity);
+          const bmi = C.bmiOf(weightKg, heightCm);
+          const bmr = C.bmrMifflin({ sex, age, heightCm, weightKg });
+          const tdee = C.tdeeOf(bmr, factor);
+          const kcal = C.targetCaloriesOf({ tdee, bmr, goal: form.goal, sex });
+          const macros = C.macrosOf({ weightKg, targetKcal: kcal, goal: form.goal });
+          const plan = C.buildWeekPlan({
+            targetKcal: kcal,
+            proteinG: macros.proteinG,
+            carbG: macros.carbG,
+            fatG: macros.fatG,
+          });
+          return {
+            ...base,
+            activity: form.activity,
+            goal: form.goal,
+            bmi, bmr, tdee, kcal, macros, plan,
+            bmiCat: C.bmiCategory(bmi),
+            bfCat: C.bfCategory(sex, age, bodyFat),
+            visceralCat: C.visceralCategory(visceral),
+            waterTarget: C.waterTargetOf(weightKg, factor),
+            ideal: C.idealWeightRangeOf(heightCm),
+            target: C.targetWeightByBodyFat({ weightKg, bodyFat, sex, age }),
+          };
+        })();
     setReport(next);
     setActiveDay(0);
     setSaved("");
@@ -251,7 +316,7 @@ export default function InBody() {
       sex: report.sex, age: report.age, heightCm: report.heightCm, weightKg: report.weightKg,
       bodyFat: report.bodyFat, water: report.water, muscle: report.muscle, visceral: report.visceral,
       activity: report.activity, goal: report.goal,
-      bmi: report.bmi, bfLabel: report.bfCat.label, kcal: report.kcal,
+      bmi: report.bmi, bfLabel: report.bfCat ? report.bfCat.label : "", kcal: report.kcal,
     };
     const list = clients[name] ? [...clients[name]] : [];
     list.push(entry);
@@ -275,6 +340,21 @@ export default function InBody() {
     persist(next);
   };
 
+  const wipeAllData = () => {
+    setClients({});
+    setSelectedClient("");
+    setSaved("");
+    setConfirmWipe(false);
+    setWiped(true);
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("pharmashia_inbody"))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* التخزين ممكن يكون مقفول */
+    }
+  };
+
   const doPrint = () => {
     if (!report) return;
     window.print();
@@ -286,6 +366,7 @@ export default function InBody() {
     const lb = clients[b][clients[b].length - 1]?.date || "";
     return lb.localeCompare(la);
   });
+  const totalEntries = clientNames.reduce((sum, n) => sum + (clients[n]?.length || 0), 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/60 via-white to-white" dir="rtl">
@@ -296,6 +377,8 @@ export default function InBody() {
           body * { visibility: hidden !important; }
           #inbody-print-root, #inbody-print-root * { visibility: visible !important; }
           #inbody-print-root { position: absolute; inset: 0 auto auto 0; width: 100%; }
+          body, .min-h-screen { min-height: 0 !important; }
+          header, footer { display: none !important; }
           .no-print { display: none !important; }
           .print-only { display: block !important; }
           .print-day { display: block !important; }
@@ -391,6 +474,8 @@ export default function InBody() {
               </label>
             ))}
 
+            {!formMinor && (
+            <>
             <label className="sm:col-span-2">
               <span className="mb-1.5 block text-xs font-bold text-neutral-600">مستوى النشاط</span>
               <select
@@ -424,7 +509,16 @@ export default function InBody() {
                 ))}
               </div>
             </div>
+            </>
+            )}
           </div>
+
+          {formMinor && (
+            <p className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[11px] font-bold leading-relaxed text-amber-900">
+              السن أقل من ٢٠ سنة: هنعرض القياسات بس. السعرات والماكروز وخطة الأكل والوزن المستهدف
+              وتوصيات المكملات متوقفة، والتقييم لازم يكون مع طبيب أو أخصائي تغذية.
+            </p>
+          )}
 
           <button
             type="submit"
@@ -444,7 +538,9 @@ export default function InBody() {
                   <img src="/logo.png" alt="صيدلية الفرمشية" className="h-14 w-14 rounded-xl object-contain" />
                   <div>
                     <p className="text-lg font-black text-emerald-900">صيدلية الفرمشية</p>
-                    <p className="text-[11px] font-bold text-emerald-700">تقرير تحليل جسم وخطة غذائية</p>
+                    <p className="text-[11px] font-bold text-emerald-700">
+                    {report.minor ? "تقرير قياسات الجسم" : "تقرير تحليل جسم وخطة غذائية"}
+                  </p>
                   </div>
                 </div>
                 <div className="text-left text-[11px] font-bold text-neutral-600">
@@ -481,6 +577,10 @@ export default function InBody() {
                 </p>
               )}
 
+              {report.minor ? (
+                <MinorMeasurements report={report} />
+              ) : (
+              <>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className={`rounded-2xl p-3.5 ring-1 ${colorMap[report.bmiCat.color].bg} ${colorMap[report.bmiCat.color].ring}`}>
                   <p className="text-[11px] font-bold text-neutral-500">مؤشر كتلة الجسم (BMI)</p>
@@ -529,8 +629,12 @@ export default function InBody() {
                   </p>
                 </div>
               )}
+              </>
+              )}
             </section>
 
+            {!report.minor && (
+            <>
             {/* الطاقة */}
             <section className="avoid-break mt-4 rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-6">
               <div className="flex items-center gap-2">
@@ -735,6 +839,9 @@ export default function InBody() {
               </div>
             </section>
 
+            </>
+            )}
+
             {/* تنبيه */}
             <section className="mt-4 rounded-3xl border border-rose-200 bg-rose-50 p-4 sm:p-6">
               <div className="flex items-center gap-2">
@@ -753,7 +860,9 @@ export default function InBody() {
             </section>
 
             <p className="print-only mt-4 text-center text-[10px] font-bold text-neutral-500">
-              صيدلية الفرمشية — التقرير محسوب بمعادلة Mifflin-St Jeor ونطاقات نسبة دهون معتمدة على السن.
+              {report.minor
+                ? "صيدلية الفرمشية — القياسات دي مسجلة على جهاز InBody. تقييم السن ده لازم يكون مع طبيب أو أخصائي تغذية."
+                : "صيدلية الفرمشية — التقرير محسوب بمعادلة Mifflin-St Jeor ونطاقات نسبة دهون معتمدة على السن."}
             </p>
           </div>
         )}
@@ -764,10 +873,55 @@ export default function InBody() {
             <Users className="text-emerald-700" size={20} />
             <h3 className="text-lg font-black text-emerald-950">متابعة العملاء</h3>
           </div>
-          <p className="mt-1 text-[11px] font-semibold text-neutral-500">
-            كل قياس بيتحفظ على الجهاز اللي إنت شغال عليه (مش على السيرفر). تقدر ترجع للعميل في الشهر الجاي
-            وتقارن التغيير.
+          <p className="mt-1 text-[11px] font-semibold leading-relaxed text-neutral-500">
+            كل قياس بيتحفظ على الجهاز ده بس، جوه المتصفح اللي إنت شغال عليه — مش على السيرفر ومش بيتزامن
+            مع جهاز تاني. تقدر ترجع للعميل في الشهر الجاي وتقارن التغيير.
           </p>
+
+          <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3">
+            {!confirmWipe ? (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] font-bold leading-relaxed text-rose-900">
+                  لو الجهاز مشترك أو هيتسلم لحد تاني، امسح بيانات العملاء من عليه.
+                  محفوظ حاليًا: {clientNames.length} عميل / {totalEntries} قياس.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { setConfirmWipe(true); setWiped(false); }}
+                  className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-[11px] font-black text-white hover:bg-rose-700"
+                >
+                  <Trash2 size={13} /> مسح بيانات العملاء
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[11px] font-black leading-relaxed text-rose-900">
+                  متأكد؟ ده هيمسح كل بيانات العملاء المحفوظة على الجهاز ومش هينفع ترجعها.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={wipeAllData}
+                    className="flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-[11px] font-black text-white hover:bg-rose-700"
+                  >
+                    <Trash2 size={13} /> أيوه، امسح
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmWipe(false)}
+                    className="rounded-xl border border-neutral-200 bg-white px-3 py-2 text-[11px] font-black text-neutral-700 hover:bg-neutral-50"
+                  >
+                    إلغاء
+                  </button>
+                </div>
+              </div>
+            )}
+            {wiped && (
+              <p className="mt-2 flex items-center gap-1.5 text-[11px] font-black text-emerald-800">
+                <CheckCircle2 size={13} /> اتمسحت كل بيانات العملاء من الجهاز.
+              </p>
+            )}
+          </div>
 
           {!clientNames.length ? (
             <p className="mt-4 rounded-2xl bg-neutral-50 px-3 py-4 text-center text-xs font-bold text-neutral-400">
