@@ -309,7 +309,8 @@ export default function InBody() {
   };
 
   const saveMeasurement = () => {
-    if (!report) return;
+    // السن أقل من ٢٠: مفيش حفظ خالص — التقرير للطباعة بس.
+    if (!report || report.minor) return;
     const name = (form.name || "").trim() || "عميل بدون اسم";
     const entry = {
       date: report.date,
@@ -360,13 +361,19 @@ export default function InBody() {
     window.print();
   };
 
-  const selectedHistory = selectedClient && clients[selectedClient] ? clients[selectedClient] : [];
-  const clientNames = Object.keys(clients).sort((a, b) => {
-    const la = clients[a][clients[a].length - 1]?.date || "";
-    const lb = clients[b][clients[b].length - 1]?.date || "";
+  // قياسات السن أقل من ٢٠ مش بتتحفظ. أي قياس قديم منها بيتخفي من قايمة المتابعة (مش بيتمسح من الجهاز).
+  const visibleClients = Object.fromEntries(
+    Object.entries(clients)
+      .map(([name, list]) => [name, (Array.isArray(list) ? list : []).filter((e) => !isMinorAge(Number(e && e.age)))])
+      .filter(([, list]) => list.length)
+  );
+  const selectedHistory = selectedClient && visibleClients[selectedClient] ? visibleClients[selectedClient] : [];
+  const clientNames = Object.keys(visibleClients).sort((a, b) => {
+    const la = visibleClients[a][visibleClients[a].length - 1]?.date || "";
+    const lb = visibleClients[b][visibleClients[b].length - 1]?.date || "";
     return lb.localeCompare(la);
   });
-  const totalEntries = clientNames.reduce((sum, n) => sum + (clients[n]?.length || 0), 0);
+  const totalEntries = clientNames.reduce((sum, n) => sum + (visibleClients[n]?.length || 0), 0);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50/60 via-white to-white" dir="rtl">
@@ -562,15 +569,22 @@ export default function InBody() {
                     {fmt(report.heightCm)} سم • {fmt(report.weightKg, 1)} كجم
                   </p>
                 </div>
-                <div className="flex gap-2 no-print">
+                <div className="flex flex-wrap items-center gap-2 no-print">
                   <button onClick={doPrint} className="flex items-center gap-2 rounded-2xl bg-emerald-700 px-4 py-2.5 text-sm font-black text-white hover:bg-emerald-800">
                     <Printer size={16} /> طباعة / PDF
                   </button>
-                  <button onClick={saveMeasurement} className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-black text-emerald-800 hover:bg-emerald-100">
-                    <Save size={16} /> حفظ القياس
-                  </button>
+                  {!report.minor && (
+                    <button onClick={saveMeasurement} className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-black text-emerald-800 hover:bg-emerald-100">
+                      <Save size={16} /> حفظ القياس
+                    </button>
+                  )}
                 </div>
               </div>
+              {report.minor && (
+                <p className="no-print mt-3 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold leading-relaxed text-amber-900">
+                  <Printer size={14} className="mt-0.5 shrink-0" /> القياس ده مش بيتحفظ في متابعة العملاء. اطبع التقرير أو صوّره لو محتاجه.
+                </p>
+              )}
               {saved && (
                 <p className="no-print mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800">
                   <CheckCircle2 size={14} /> اتحفظ قياس {saved} بتاريخ {arDate(report.date)}
@@ -876,6 +890,9 @@ export default function InBody() {
           <p className="mt-1 text-[11px] font-semibold leading-relaxed text-neutral-500">
             كل قياس بيتحفظ على الجهاز ده بس، جوه المتصفح اللي إنت شغال عليه — مش على السيرفر ومش بيتزامن
             مع جهاز تاني. تقدر ترجع للعميل في الشهر الجاي وتقارن التغيير.
+          </p>
+          <p className="mt-1 text-[11px] font-bold leading-relaxed text-amber-800">
+            قياسات السن أقل من ٢٠ مش بتتحفظ ومش بتتعرض هنا.
           </p>
 
           <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3">
