@@ -30,7 +30,14 @@ const Checkout = () => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const navigate = useNavigate();
-  const { cartItems, totalPrice, clearCart } = useCart();
+  const {
+    cartItems,
+    totalPrice,
+    clearCart,
+    monthlyDiscountPercent,
+    monthlyDiscountAmount,
+    totalAfterMonthlyDiscount,
+  } = useCart();
   const { success, error: showError, warning } = useToast();
 
   // Get user from localStorage
@@ -137,40 +144,68 @@ const Checkout = () => {
       // Prepare address text
       const fullAddress = `${formData.address}, ${formData.city}`;
 
-      // Create orders for all cart items
-      const orderPromises = cartItems.map((item) => {
-        const orderData = {
-          customerName: formData.fullName,
-          phone: formData.phone,
-          addressText: fullAddress,
-          // Include location if available
-          ...(formData.location.lat && {
-            lat: formData.location.lat,
-            lng: formData.location.lng,
-          }),
+      const cartPayload = {
+        customerName: formData.fullName,
+        phone: formData.phone,
+        addressText: fullAddress,
+        // Include location if available
+        ...(formData.location.lat && {
+          lat: formData.location.lat,
+          lng: formData.location.lng,
+        }),
+        items: cartItems.map((item) => ({
           productId: item.id || item._id,
           quantity: item.quantity,
-        };
-        return ordersAPI.createOrder(orderData);
-      });
+        })),
+      };
 
-      // Submit all orders
-      const orderResponses = await Promise.all(orderPromises);
+      // One request for the whole cart, so the server applies the monthly
+      // treatment discount itself and the pharmacy sees the discounted total.
+      let orders = [];
+      try {
+        const cartResponse = await ordersAPI.createCartOrders(cartPayload);
+        const created = cartResponse?.data?.orders || [];
+        orders = created.map((order) => ({
+          id: order.id,
+          productName: order.productName,
+          quantity: order.quantity,
+          status: order.status,
+        }));
+      } catch (cartError) {
+        console.error("Cart order failed, falling back to per-item:", cartError);
+      }
 
-      // Extract order data from responses
-      const orders = orderResponses
-        .map((response) => {
-          if (response.success && response.data) {
-            return {
-              id: response.data.id,
-              productName: response.data.productName,
-              quantity: response.data.quantity,
-              status: response.data.status,
-            };
-          }
-          return null;
-        })
-        .filter(Boolean);
+      // Fallback: per-item orders (old behaviour) if the cart endpoint failed.
+      if (orders.length === 0) {
+        const orderResponses = await Promise.all(
+          cartItems.map((item) =>
+            ordersAPI.createOrder({
+              customerName: formData.fullName,
+              phone: formData.phone,
+              addressText: fullAddress,
+              ...(formData.location.lat && {
+                lat: formData.location.lat,
+                lng: formData.location.lng,
+              }),
+              productId: item.id || item._id,
+              quantity: item.quantity,
+            }),
+          ),
+        );
+        orders = orderResponses
+          .map((response) => {
+            if (response.success && response.data) {
+              return {
+                id: response.data.id,
+                productName: response.data.productName,
+                quantity: response.data.quantity,
+                status: response.data.status,
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
+      }
 
       if (orders.length > 0) {
         // Clear cart after successful order
@@ -187,7 +222,7 @@ const Checkout = () => {
                 address: formData.address,
                 city: formData.city,
               },
-              totalAmount: totalPrice,
+              totalAmount: totalAfterMonthlyDiscount,
             },
           },
         });
@@ -537,6 +572,16 @@ const Checkout = () => {
                     <span>{t("cart.subtotal")}</span>
                     <span className="font-semibold">EGP {totalPrice.toFixed(2)}</span>
                   </div>
+                  {monthlyDiscountAmount > 0 && (
+                    <div className="flex justify-between text-sm font-semibold text-teal-700">
+                      <span>
+                        {language === "ar"
+                          ? `خصم العلاج الشهري (${monthlyDiscountPercent}%)`
+                          : `Monthly treatment discount (${monthlyDiscountPercent}%)`}
+                      </span>
+                      <span>- EGP {monthlyDiscountAmount.toFixed(2)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-sm text-gray-600">
                     <span>{t("cart.shipping")}</span>
                     {isFreeShipping(formData.city, totalPrice) ? (
@@ -563,7 +608,7 @@ const Checkout = () => {
                     {t("cart.total")}
                   </span>
                   <span className="text-2xl font-bold text-teal-600">
-                    EGP {totalPrice.toFixed(2)}
+                    EGP {totalAfterMonthlyDiscount.toFixed(2)}
                   </span>
                 </div>
 
