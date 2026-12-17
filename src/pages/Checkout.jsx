@@ -1,5 +1,5 @@
 import ProductImage from "../components/common/ProductImage";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { isFreeShipping, FREE_SHIPPING_MIN } from "../utils/shipping";
@@ -55,11 +55,23 @@ const Checkout = () => {
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // "idle" | "uncertain" — uncertain means we never got a clear answer
+  // from the server, so the cart must not be re-ordered behind the scenes.
+  const [submitState, setSubmitState] = useState("idle");
+  const idempotencyKeyRef = useRef(null);
+  const cartFingerprint = cartItems
+    .map((item) => `${item.id || item._id}:${item.quantity}`)
+    .join("|");
   const [showLocationPicker, setShowLocationPicker] = useState(false);
   const [tempLocation, setTempLocation] = useState({
     lat: 30.0444,
     lng: 31.2357,
   }); // Default: Cairo
+
+  useEffect(() => {
+    idempotencyKeyRef.current = null;
+    setSubmitState("idle");
+  }, [cartFingerprint]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -160,52 +172,30 @@ const Checkout = () => {
       };
 
       // One request for the whole cart, so the server applies the monthly
-      // treatment discount itself and the pharmacy sees the discounted total.
-      let orders = [];
-      try {
-        const cartResponse = await ordersAPI.createCartOrders(cartPayload);
-        const created = cartResponse?.data?.orders || [];
-        orders = created.map((order) => ({
-          id: order.id,
-          productName: order.productName,
-          quantity: order.quantity,
-          status: order.status,
-        }));
-      } catch (cartError) {
-        console.error("Cart order failed, falling back to per-item:", cartError);
+      // treatment discount itself. There is deliberately NO per-item
+      // fallback: a silent fallback could duplicate an order whose response
+      // was lost, or place it without the discount the banner promises.
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current =
+          window.crypto?.randomUUID?.() ||
+          `cart-${Date.now()}-${Math.random().toString(16).slice(2)}`;
       }
 
-      // Fallback: per-item orders (old behaviour) if the cart endpoint failed.
-      if (orders.length === 0) {
-        const orderResponses = await Promise.all(
-          cartItems.map((item) =>
-            ordersAPI.createOrder({
-              customerName: formData.fullName,
-              phone: formData.phone,
-              addressText: fullAddress,
-              ...(formData.location.lat && {
-                lat: formData.location.lat,
-                lng: formData.location.lng,
-              }),
-              productId: item.id || item._id,
-              quantity: item.quantity,
-            }),
-          ),
-        );
-        orders = orderResponses
-          .map((response) => {
-            if (response.success && response.data) {
-              return {
-                id: response.data.id,
-                productName: response.data.productName,
-                quantity: response.data.quantity,
-                status: response.data.status,
-              };
-            }
-            return null;
-          })
-          .filter(Boolean);
-      }
+      const cartResponse = await ordersAPI.createCartOrders(
+        cartPayload,
+        idempotencyKeyRef.current,
+      );
+      const created = cartResponse?.data?.orders || [];
+      const orders = created.map((order) => ({
+        id: order.id,
+        productName: order.productName,
+        quantity: order.quantity,
+        status: order.status,
+      }));
+      const chargedTotal =
+        typeof cartResponse?.data?.total === "number"
+          ? cartResponse.data.total
+          : totalAfterMonthlyDiscount;
 
       if (orders.length > 0) {
         // Clear cart after successful order
@@ -222,7 +212,7 @@ const Checkout = () => {
                 address: formData.address,
                 city: formData.city,
               },
-              totalAmount: totalAfterMonthlyDiscount,
+              totalAmount: chargedTotal,
             },
           },
         });
@@ -233,7 +223,18 @@ const Checkout = () => {
       }
     } catch (error) {
       console.error("Error submitting order:", error);
-      showError(t("checkout.orderFailed"));
+      const status = error?.response?.status;
+      if (status && status >= 400 && status < 500) {
+        // The server answered and refused: nothing was created.
+        showError(
+          error.response?.data?.message || t("checkout.orderFailed"),
+        );
+      } else {
+        // No clear answer (network drop, timeout, 5xx): the order may or may
+        // not exist. Never resend blindly.
+        setSubmitState("uncertain");
+        showError(t("checkout.orderFailed"));
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -612,6 +613,31 @@ const Checkout = () => {
                   </span>
                 </div>
 
+                {/* Uncertain outcome: the customer retries with the same
+                    idempotency key, or contacts the pharmacy. */}
+                {submitState === "uncertain" && (
+                  <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+                    <p className="font-extrabold mb-1">
+                      {language === "ar"
+                        ? "مش متأكدين إن طلبك اتسجل"
+                        : "We could not confirm your order"}
+                    </p>
+                    <p>
+                      {language === "ar"
+                        ? "الشبكة قطعت قبل ما يوصنا تأكيد. متبعتش طلب جديد من الأول. اضغط «حاول تاني» — بيبعت نفس الطلب ومعاه نفس مفتاح التتبع، فمش هيتكرر. ولو لسه مش مطمن، كلّمنا على واتساب نأكدلك."
+                        : "The connection dropped before we got a confirmation. Don't start a new order. Tap “Try again” — it resends the same request with the same tracking key, so it can't be duplicated. If you are still unsure, message us on WhatsApp."}
+                    </p>
+                    <a
+                      href="https://wa.me/201028230225?text=%D8%A7%D8%AA%D8%A3%D9%83%D8%AF%20%D9%85%D9%86%20%D8%B7%D9%84%D8%A8%D9%8A"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block font-extrabold text-emerald-800 underline"
+                    >
+                      {language === "ar" ? "كلّمنا على واتساب" : "Message us on WhatsApp"}
+                    </a>
+                  </div>
+                )}
+
                 {/* Submit Button */}
                 <button
                   type="submit"
@@ -626,7 +652,13 @@ const Checkout = () => {
                   ) : (
                     <>
                       <Check size={20} strokeWidth={2.5} />
-                      <span>{t("checkout.placeOrder")}</span>
+                      <span>
+                        {submitState === "uncertain"
+                          ? language === "ar"
+                            ? "حاول تاني"
+                            : "Try again"
+                          : t("checkout.placeOrder")}
+                      </span>
                     </>
                   )}
                 </button>
