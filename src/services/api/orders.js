@@ -30,8 +30,10 @@ export const ordersAPI = {
    * treatment discount and returns the totals it actually used).
    * @param {Object} cartData - customerName, phone, addressText, lat, lng, items[{productId, quantity}]
    */
-  createCartOrders: async (cartData) => {
-    const response = await axios.post(`${API_URL}/orders/cart`, cartData);
+  createCartOrders: async (cartData, idempotencyKey) => {
+    const response = await axios.post(`${API_URL}/orders/cart`, cartData, {
+      headers: idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {},
+    });
     return response.data;
   },
 
