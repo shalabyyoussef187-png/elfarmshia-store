@@ -24,8 +24,16 @@ const Cart = () => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const isRtl = language === "ar";
-  const { cartItems, totalPrice, updateQuantity, removeFromCart, clearCart } =
-    useCart();
+  const {
+    cartItems,
+    totalPrice,
+    updateQuantity,
+    removeFromCart,
+    clearCart,
+    monthlyDiscountPercent,
+    monthlyDiscountAmount,
+    totalAfterMonthlyDiscount,
+  } = useCart();
   const { info, success, warning } = useToast();
 
   const [orderNote, setOrderNote] = useState("");
@@ -68,7 +76,10 @@ const Cart = () => {
     }
   };
 
-  const finalPrice = Math.max(0, totalPrice - discountAmount + shippingCost);
+  const finalPrice = Math.max(
+    0,
+    totalAfterMonthlyDiscount - discountAmount + shippingCost,
+  );
 
   return (
     <div className="min-h-screen bg-[#f8faf9] py-12" dir={isRtl ? "rtl" : "ltr"}>
@@ -314,6 +325,18 @@ const Cart = () => {
                   <div className="flex justify-between items-center text-xs font-bold text-emerald-600 mb-4 bg-emerald-50 p-2.5 rounded-xl border border-emerald-100">
                     <span>{isRtl ? "خصم القسيمة (10%):" : "Coupon Discount (10%):"}</span>
                     <span>-{discountAmount.toFixed(0)} {isRtl ? "ج.م" : "EGP"}</span>
+                  </div>
+                )}
+
+                {/* Monthly treatment discount */}
+                {monthlyDiscountAmount > 0 && (
+                  <div className="flex justify-between items-center text-xs font-bold text-teal-700 mb-4 bg-teal-50 p-2.5 rounded-xl border border-teal-100">
+                    <span>
+                      {isRtl
+                        ? `خصم العلاج الشهري (${monthlyDiscountPercent}%):`
+                        : `Monthly treatment discount (${monthlyDiscountPercent}%):`}
+                    </span>
+                    <span>-{monthlyDiscountAmount.toFixed(0)} {isRtl ? "ج.م" : "EGP"}</span>
                   </div>
                 )}
 
