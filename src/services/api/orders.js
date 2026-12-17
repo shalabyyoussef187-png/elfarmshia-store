@@ -26,6 +26,16 @@ export const ordersAPI = {
   },
 
   /**
+   * Create the whole cart as one order (server applies the monthly
+   * treatment discount and returns the totals it actually used).
+   * @param {Object} cartData - customerName, phone, addressText, lat, lng, items[{productId, quantity}]
+   */
+  createCartOrders: async (cartData) => {
+    const response = await axios.post(`${API_URL}/orders/cart`, cartData);
+    return response.data;
+  },
+
+  /**
    * Create multiple orders at once (for cart checkout)
    * @param {Array} orders - Array of order objects
    * @returns {Promise} Array of order responses
