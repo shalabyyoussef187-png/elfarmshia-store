@@ -17,6 +17,7 @@ import BlogPost from "./pages/BlogPost";
 import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
+import Collection from "./pages/Collection";
 import Browse from "./pages/Browse";
 import FreeShippingBar from "./components/common/FreeShippingBar";
 import ProductDetail from "./pages/ProductDetail";
@@ -54,6 +55,7 @@ function AppContent() {
             <Route path="/category/:slug" element={<Products />} />
             <Route path="/browse/*" element={<Browse />} />
             <Route path="/health-need/:slug" element={<Products />} />
+            <Route path="/collection/:slug" element={<Collection />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
