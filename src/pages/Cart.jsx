@@ -345,6 +345,22 @@ const Cart = () => {
                   </form>
                 </div>
 
+                {/* توضيح للعميل: الكود صح بس مش هو الأعلى */}
+                {couponApplied && !couponWins && monthlyDiscountAmount > 0 && (
+                  <p className="text-[11px] leading-relaxed font-semibold text-amber-700 bg-amber-50 border border-amber-100 rounded-xl p-2.5 mb-4">
+                    {isRtl
+                      ? `كودك صحيح، بس خصم العلاج الشهري (${monthlyDiscountPercent}٪) أعلى — اتطبق هو.`
+                      : `Your code is valid, but the monthly treatment discount (${monthlyDiscountPercent}%) is higher — that one was applied.`}
+                  </p>
+                )}
+                {couponApplied && couponWins && (
+                  <p className="text-[11px] leading-relaxed font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-xl p-2.5 mb-4">
+                    {isRtl
+                      ? `تم تطبيق كود الخصم (${couponCode || ""}).`
+                      : `Coupon discount applied (${couponCode || ""}).`}
+                  </p>
+                )}
+
                 {/* خصم واحد بس بيظهر — الأكبر بين الكود وخصم العلاج الشهري */}
                 {appliedCouponDiscount > 0 && (
                   <div className="flex justify-between items-center text-xs font-bold text-emerald-600 mb-4 bg-emerald-50 p-2.5 rounded-xl border border-emerald-100">
