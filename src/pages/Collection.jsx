@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronLeft, AlertCircle, Scale } from "lucide-react";
 import ProductCard from "../components/common/ProductCard";
 import { useLanguage } from "../context/LanguageContext";
-import { fetchCollection } from "../services/api/collections";
+import { fetchCollection } from "../services/api/products";
 
 const PAGE_SIZE = 24;
 const SORTS = [
