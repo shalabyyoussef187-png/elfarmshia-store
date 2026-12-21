@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
-import { getAppliedCoupon, clearAppliedCoupon } from "../utils/coupon";
+import { getAppliedCoupon, clearAppliedCoupon } from "../services/api/products";
 import { ordersAPI } from "../services/api/orders";
 import { getStoredUser } from "../services/api/auth";
 
