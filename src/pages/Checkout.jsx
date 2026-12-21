@@ -29,6 +29,8 @@ import { getStoredUser } from "../services/api/auth";
 
 const Checkout = () => {
   const [appliedCoupon] = useState(() => getAppliedCoupon());
+  // مفيش تراكب: الأكبر بس هو اللي بيتطبق — نفس قاعدة السيرفر عند إنشاء الأوردر.
+  const storedCouponDiscount = Number(appliedCoupon?.discount) || 0;
   const { t } = useTranslation();
   const { language } = useLanguage();
   const navigate = useNavigate();
@@ -40,6 +42,14 @@ const Checkout = () => {
     monthlyDiscountAmount,
     totalAfterMonthlyDiscount,
   } = useCart();
+
+  const couponWins = storedCouponDiscount > monthlyDiscountAmount;
+  const shownMonthlyDiscount = couponWins ? 0 : monthlyDiscountAmount;
+  const shownCouponDiscount = couponWins ? storedCouponDiscount : 0;
+  const shownTotal = Math.max(
+    0,
+    totalPrice - shownMonthlyDiscount - shownCouponDiscount,
+  );
   const { success, error: showError, warning } = useToast();
 
   // Get user from localStorage
@@ -199,7 +209,7 @@ const Checkout = () => {
       const chargedTotal =
         typeof cartResponse?.data?.total === "number"
           ? cartResponse.data.total
-          : totalAfterMonthlyDiscount;
+          : shownTotal;
 
       if (orders.length > 0) {
         // Clear cart after successful order
@@ -578,14 +588,24 @@ const Checkout = () => {
                     <span>{t("cart.subtotal")}</span>
                     <span className="font-semibold">EGP {totalPrice.toFixed(2)}</span>
                   </div>
-                  {monthlyDiscountAmount > 0 && (
+                  {shownCouponDiscount > 0 && (
+                    <div className="flex justify-between text-sm font-semibold text-emerald-600">
+                      <span>
+                        {language === "ar"
+                          ? `كود الخصم (${appliedCoupon?.code || ""})`
+                          : `Coupon discount (${appliedCoupon?.code || ""})`}
+                      </span>
+                      <span>- EGP {shownCouponDiscount.toFixed(2)}</span>
+                    </div>
+                  )}
+                  {shownMonthlyDiscount > 0 && (
                     <div className="flex justify-between text-sm font-semibold text-teal-700">
                       <span>
                         {language === "ar"
                           ? `خصم العلاج الشهري (${monthlyDiscountPercent}%)`
                           : `Monthly treatment discount (${monthlyDiscountPercent}%)`}
                       </span>
-                      <span>- EGP {monthlyDiscountAmount.toFixed(2)}</span>
+                      <span>- EGP {shownMonthlyDiscount.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-sm text-gray-600">
@@ -614,7 +634,7 @@ const Checkout = () => {
                     {t("cart.total")}
                   </span>
                   <span className="text-2xl font-bold text-teal-600">
-                    EGP {totalAfterMonthlyDiscount.toFixed(2)}
+                    EGP {shownTotal.toFixed(2)}
                   </span>
                 </div>
 
