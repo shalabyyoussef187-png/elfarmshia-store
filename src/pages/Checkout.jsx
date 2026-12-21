@@ -23,10 +23,12 @@ import {
 } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
+import { getAppliedCoupon, clearAppliedCoupon } from "../services/api/products";
 import { ordersAPI } from "../services/api/orders";
 import { getStoredUser } from "../services/api/auth";
 
 const Checkout = () => {
+  const [appliedCoupon] = useState(() => getAppliedCoupon());
   const { t } = useTranslation();
   const { language } = useLanguage();
   const navigate = useNavigate();
@@ -169,6 +171,8 @@ const Checkout = () => {
           productId: item.id || item._id,
           quantity: item.quantity,
         })),
+        // كود الخصم اللي اتتحقق منه في السلة — السيرفر بيعيد التحقق منه ويسجّله على الأوردر
+        ...(appliedCoupon?.code ? { couponCode: appliedCoupon.code } : {}),
       };
 
       // One request for the whole cart, so the server applies the monthly
@@ -200,6 +204,7 @@ const Checkout = () => {
       if (orders.length > 0) {
         // Clear cart after successful order
         clearCart();
+        clearAppliedCoupon();
 
         // Navigate to success page with order data
         navigate("/order-success", {

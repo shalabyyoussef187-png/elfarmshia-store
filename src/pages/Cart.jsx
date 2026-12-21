@@ -19,6 +19,7 @@ import {
 import { FREE_SHIPPING_MIN } from "../utils/shipping";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
+import { validateCoupon, saveAppliedCoupon, clearAppliedCoupon } from "../services/api/products";
 
 const Cart = () => {
   const { t } = useTranslation();
@@ -40,6 +41,7 @@ const Cart = () => {
   const [couponCode, setCouponCode] = useState("");
   const [couponApplied, setCouponApplied] = useState(false);
   const [discountAmount, setDiscountAmount] = useState(0);
+  const [couponLoading, setCouponLoading] = useState(false);
   const shippingCost = 0;
 
   const handleUpdateQuantity = (item, newQuantity) => {
@@ -63,17 +65,34 @@ const Cart = () => {
     }
   };
 
-  const handleApplyCoupon = (e) => {
+  // الكود بيتحقق منه على السيرفر — مفيش أي كود أو نسبة مكتوبة في الفرونت.
+  const handleApplyCoupon = async (e) => {
     e.preventDefault();
-    if (!couponCode.trim()) return;
-    if (couponCode.toUpperCase() === "PHARMA10" || couponCode.toUpperCase() === "SAVE10") {
-      const discount = totalPrice * 0.1;
-      setDiscountAmount(discount);
-      setCouponApplied(true);
-      success(isRtl ? "تم تطبيق خصم 10% بنجاح!" : "10% discount applied!");
-    } else {
-      warning(isRtl ? "كود الخصم غير صحيح" : "Invalid coupon code");
+    const code = couponCode.trim().toUpperCase();
+    if (!code) return;
+    setCouponLoading(true);
+    try {
+      const result = await validateCoupon(code, totalAfterMonthlyDiscount);
+      if (result?.valid) {
+        setDiscountAmount(Number(result.discount) || 0);
+        setCouponApplied(true);
+        saveAppliedCoupon({ code: result.code || code, discount: Number(result.discount) || 0 });
+        success(result.message || (isRtl ? "تم تطبيق كود الخصم" : "Coupon applied"));
+      } else {
+        warning(result?.message || (isRtl ? "كود الخصم غير صحيح" : "Invalid coupon code"));
+      }
+    } catch (err) {
+      warning(isRtl ? "تعذّر التحقق من الكود، جرّب تاني" : "Could not check this code, try again");
+    } finally {
+      setCouponLoading(false);
     }
+  };
+
+  const handleRemoveCoupon = () => {
+    setCouponApplied(false);
+    setDiscountAmount(0);
+    setCouponCode("");
+    clearAppliedCoupon();
   };
 
   const finalPrice = Math.max(

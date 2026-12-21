@@ -180,3 +180,65 @@ export const getProductById = async (id) => {
   const all = await fetchAllProducts(50);
   return all.find((p) => String(p.id) === String(id) || String(p._id) === String(id)) || null;
 };
+
+// ─────────────────────────────────────────────────────────────
+// التجميعات والكوبونات — على نفس عميل الـAPI بتاع الكتالوج.
+// المنتج بيفضل في قسمه الطبي وبيظهر كمان في تجميع (زي «التخسيس»).
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * منتجات تجميع معيّن. الفلترة والترتيب والترقيم على السيرفر.
+ */
+export const fetchCollection = async (slug, { group = "", page = 1, limit = 24, sort = "" } = {}) => {
+  const params = { page, limit };
+  if (group) params.group = group;
+  if (sort) params.sort = sort;
+  const response = await api.get(`/collections/${slug}`, { params });
+  const body = response.data;
+  if (!body?.success || !body?.data) throw new Error("Unexpected response from the collections API");
+  const data = body.data;
+  return {
+    collection: data.collection,
+    groups: data.groups || [],
+    total: data.totalInCollection || 0,
+    pagination: data.pagination || null,
+    data: (data.products || []).map(transformProduct),
+  };
+};
+
+/**
+ * التحقق من كود خصم على مبلغ سلة. القاعدة كلها على السيرفر — الفرونت مابيحسبش خصم.
+ * @returns {Promise<{valid:boolean, message:string, discount?:number, code?:string}>}
+ */
+export const validateCoupon = async (code, total) => {
+  const response = await api.get("/coupons/validate", { params: { code, total } });
+  return response.data;
+};
+
+// كود الخصم المطبّق بيتحفظ للجلسة لحد الإتمام، وبعدها بيتشال.
+const COUPON_KEY = "pharma_applied_coupon";
+
+export const saveAppliedCoupon = ({ code, discount }) => {
+  try {
+    window.sessionStorage.setItem(COUPON_KEY, JSON.stringify({ code, discount }));
+  } catch {
+    /* التخزين مقفول — السيرفر هيعيد الحساب */
+  }
+};
+
+export const getAppliedCoupon = () => {
+  try {
+    const raw = window.sessionStorage.getItem(COUPON_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const clearAppliedCoupon = () => {
+  try {
+    window.sessionStorage.removeItem(COUPON_KEY);
+  } catch {
+    /* ignore */
+  }
+};
