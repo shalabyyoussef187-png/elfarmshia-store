@@ -71,6 +71,7 @@ const Navbar = () => {
     { name: t("nav.inbody"), path: "/inbody" },
     { name: t("nav.about"), path: "/about" },
     { name: t("nav.offers"), path: "/offers" },
+    { name: language === "ar" ? "التخسيس" : "Weight Loss", path: "/collection/weight-loss" },
     { name: t("nav.products"), path: "/products" },
   ];
 
