@@ -19,8 +19,7 @@ import {
 import { FREE_SHIPPING_MIN } from "../utils/shipping";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
-import { validateCoupon } from "../services/api/collections";
-import { saveAppliedCoupon, clearAppliedCoupon } from "../utils/coupon";
+import { validateCoupon, saveAppliedCoupon, clearAppliedCoupon } from "../services/api/products";
 
 const Cart = () => {
   const { t } = useTranslation();
