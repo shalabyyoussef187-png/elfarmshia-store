@@ -1,6 +1,6 @@
 import { useCart } from "../../context/CartContext";
 import { useToast } from "../../context/ToastContext";
-import { ShoppingCart, Check, Heart, Minus, Plus } from "lucide-react";
+import { ShoppingCart, Check, Heart, Minus, Plus, PackageX } from "lucide-react";
 import { toggleWishlist as toggleSaved, useWishlist } from "../../utils/wishlist";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -20,7 +20,12 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
 
   const productId = product._id || product.id;
   const inCart = isInCart(productId);
-  const inStock = product.isAvailable !== false && product.inStock !== false;
+  // Unavailable when the product is switched off or has no units left.
+  const outOfStock =
+    product.isAvailable === false ||
+    product.inStock === false ||
+    (product.quantity != null && Number(product.quantity) === 0);
+  const inStock = !outOfStock;
   // Reference-database drugs have no real stock record: ask about availability
   // instead of claiming the item is in stock.
   const reference = isReferenceItem(product);
@@ -182,17 +187,22 @@ const ProductCard = ({ product, language = "en", layout = "grid" }) => {
           onClick={handleAddToCart}
           disabled={!inStock}
           className={`w-full py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-teal-600/20 ${
-            inCart
-              ? "bg-emerald-600 text-white hover:bg-emerald-700"
-              : inStock
-                ? "bg-teal-600 hover:bg-teal-700 text-white hover:shadow-lg hover:shadow-teal-600/30 active:scale-95"
-                : "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+            !inStock
+              ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed"
+              : inCart
+                ? "bg-emerald-600 text-white hover:bg-emerald-700"
+                : "bg-teal-600 hover:bg-teal-700 text-white hover:shadow-lg hover:shadow-teal-600/30 active:scale-95"
           }`}
         >
           {showAddedAnimation ? (
             <>
               <Check size={18} strokeWidth={2.5} />
               {language === "ar" ? "تمت الإضافة ✓" : "Added ✓"}
+            </>
+          ) : !inStock ? (
+            <>
+              <PackageX size={18} strokeWidth={2.5} />
+              <span>{language === "ar" ? "غير متوفر" : "Out of Stock"}</span>
             </>
           ) : inCart ? (
             <>
