@@ -2,6 +2,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useTranslation } from "react-i18next";
 import { useHomeData } from "../hooks/useHomeData";
 import Hero from "../components/sections/Hero";
+import MonthlyDiscountBanner from "../components/sections/MonthlyDiscountBanner";
 import CategoryHome from "../components/sections/CategoryHome";
 import PurposeChips from "../components/sections/PurposeChips";
 import InBodyBanner from "../components/sections/InBodyBanner";
@@ -37,6 +38,9 @@ const Home = () => {
 
       {/* 2. Hero Section */}
       <Hero language={language} />
+
+      {/* خصم العلاج الشهري — شريط تعريفي قبل أول صف منتجات */}
+      <MonthlyDiscountBanner language={language} />
 
       {/* 3. Best Sellers Section */}
       <ProductsSection
