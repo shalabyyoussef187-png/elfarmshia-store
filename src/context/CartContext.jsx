@@ -1,3 +1,4 @@
+import { monthlyPercentFor } from "../utils/monthlyDiscount";
 import { createContext, useContext, useState, useEffect } from "react";
 
 const CartContext = createContext();
@@ -95,22 +96,13 @@ export const CartProvider = ({ children }) => {
   // ── خصم العلاج الشهري والروشتات ──
   // شريحة واحدة تُحسب على قيمة أدوية السلة (قسم الأدوية والعلاجات).
   // الأدوية اللي عليها عرض بالفعل مستثناة عشان مفيش خصم مركب.
-  const MONTHLY_DISCOUNT_TIERS = [
-    { min: 1500, percent: 15 },
-    { min: 1000, percent: 10 },
-    { min: 500, percent: 5 },
-  ];
   const isMonthlyMedicine = (item) =>
     String(item?.category || "").trim().startsWith("الأدوية والعلاجات") &&
     !item?.isOffer;
   const monthlyEligibleSubtotal = cartItems
     .filter(isMonthlyMedicine)
     .reduce((sum, item) => sum + Number(item.price || 0) * item.quantity, 0);
-  const monthlyDiscountPercent = (
-    MONTHLY_DISCOUNT_TIERS.find(
-      (tier) => monthlyEligibleSubtotal >= tier.min,
-    ) || { percent: 0 }
-  ).percent;
+  const monthlyDiscountPercent = monthlyPercentFor(monthlyEligibleSubtotal);
   const monthlyDiscountAmount =
     Math.round(monthlyEligibleSubtotal * monthlyDiscountPercent) / 100;
   const totalAfterMonthlyDiscount = Math.max(
