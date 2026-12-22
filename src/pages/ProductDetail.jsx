@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Truck,
   RotateCcw,
+  PackageX,
 } from "lucide-react";
 
 const FALLBACK_IMAGE = PLACEHOLDER_IMAGE;
@@ -112,7 +113,13 @@ const ProductDetail = () => {
   };
 
   const inCart  = isInCart(product._id || product.id);
-  const inStock = product.isAvailable !== false && product.inStock !== false;
+  // Unavailable when the product is switched off or has no units left: the CTA
+  // says so and stays disabled, and the quantity stepper is hidden.
+  const outOfStock =
+    product.isAvailable === false ||
+    product.inStock === false ||
+    (product.quantity != null && Number(product.quantity) === 0);
+  const inStock = !outOfStock;
   // Reference-database drugs: no real stock record, so ask instead of showing a count.
   const reference = isReferenceItem(product);
   const askLabel = isRtl ? ASK_AVAILABILITY.ar : ASK_AVAILABILITY.en;
@@ -254,7 +261,8 @@ const ProductDetail = () => {
 
             {/* Stock badge */}
 
-            {/* Quantity stepper */}
+            {/* Quantity stepper — hidden when the product is unavailable */}
+            {inStock && (
             <div className="mb-5">
               <label className="block text-xs font-extrabold text-gray-900 uppercase tracking-wider mb-2">
                 {isRtl ? "الكمية:" : "Quantity:"}
@@ -276,6 +284,7 @@ const ProductDetail = () => {
                 </button>
               </div>
             </div>
+            )}
 
             {/* CTA */}
             <div className="mb-6">
@@ -294,6 +303,8 @@ const ProductDetail = () => {
               >
                 {showAddedAnim ? (
                   <><Check size={18} strokeWidth={2.5} />{isRtl ? "تمت الإضافة بنجاح ✓" : "Added Successfully ✓"}</>
+                ) : !inStock ? (
+                  <><PackageX size={18} strokeWidth={2.5} />{isRtl ? "غير متوفر" : "Out of Stock"}</>
                 ) : (
                   <><ShoppingCart size={18} strokeWidth={2.5} />{isRtl ? "أضف للسلة الآن" : "Add to Cart"}</>
                 )}
