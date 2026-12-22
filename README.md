@@ -101,3 +101,12 @@ This project is private and proprietary.
 ---
 
 Built with ❤️ for Al-Farmashiia
+
+## 📦 Product availability
+
+A product shows as **غير متوفر / Out of stock** when `isAvailable` is `false` or its `quantity` is `0`:
+
+- the product page hides the quantity stepper and shows a disabled «غير متوفر» button instead of «أضف للسلة الآن»;
+- product cards in listings and search show a disabled «غير متوفر» button instead of «أضف للسلة».
+
+Products that have stock are unaffected.
